@@ -713,6 +713,7 @@ const findItems=value=>{
  if(!words.every(word=>all.includes(normalize(word)))&&!all.includes(full))return null;
  const aliasWords=item[3].split(/\s+/).map(normalize);
  let score=name===full?200: name.includes(full)?110:aliases.includes(full)?65:desc.includes(full)?40:0;
+ if(term&&full.length<=2&&/^[a-z0-9]+$/.test(full)&&!aliasWords.includes(full))return null;
  if(term&&aliasWords.includes(full))score+=100;
  score+=words.reduce((total,word)=>{word=normalize(word);return total+(name.includes(word)?18:aliasWords.includes(word)?13:aliases.includes(word)?8:desc.includes(word)?4:0)},0);
  if(full.length<=2&&/^[a-z0-9]+$/.test(full)&&!name.includes(full)&&!aliasWords.includes(full))return null;

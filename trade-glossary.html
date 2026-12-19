@@ -148,7 +148,7 @@ let cat='',limit=24,composing=false,target=null;
 const rows=cards.map(el=>({el,cat:el.dataset.category,raw:el.dataset.search,key:normalize(el.dataset.search),def:normalize(el.querySelector('.definition').textContent),title:normalize(el.querySelector('h2').textContent)}));
 function render(){
  const q=normalize(field.value),words=field.value.toLowerCase().normalize('NFKC').split(/\s+/).map(normalize).filter(Boolean);
- let found=rows.filter(r=>(!cat||r.cat===cat)&&(!q||(r.key.includes(q)||words.every(w=>r.key.includes(w))||(q.length>=3&&r.def.includes(q)))));
+ let found=rows.filter(r=>(!cat||r.cat===cat)&&(!q||((q.length<=2&&/^[a-z0-9]+$/.test(q))?r.raw.split(/\s+/).some(w=>normalize(w)===q):(r.key.includes(q)||words.every(w=>r.key.includes(w))||(q.length>=3&&r.def.includes(q))))));
  if(target){found=found.filter(r=>r.el.id===target);}
  if(q)found.sort((a,b)=>score(b,q)-score(a,q));
  const shown=new Set(found.slice(0,limit).map(r=>r.el)); cards.forEach(el=>{el.hidden=!shown.has(el);el.classList.toggle('highlight',el.id===target)});
