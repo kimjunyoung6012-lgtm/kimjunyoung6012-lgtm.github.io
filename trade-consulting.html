@@ -413,7 +413,7 @@ html{scroll-padding-top:155px}
 <div class="dows-search-panel" id="dows-search-panel" hidden>
 <div class="dows-search-status" id="dows-search-status" role="status" aria-live="polite"></div>
 <ul class="dows-search-results" id="dows-search-results" aria-label="사이트 검색 결과"></ul>
-<a class="dows-search-all" href="#trade-sitemap">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
+<a class="dows-search-all" href="sitemap.html">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
 </div>
 </div><a href="#packages">업무 의뢰</a><a href="#process">진행 절차</a><a href="#trade-news">무역뉴스</a><a href="#exchange-rate">환율 조회</a></nav></div></header>
 <main id="top">
@@ -663,26 +663,7 @@ html{scroll-padding-top:155px}
 <section id="process" class="section"><div class="wrap"><div class="intro"><p class="section-label">PROCESS</p><h2>업무 진행 절차</h2></div><div class="process"><div class="step"><span>STEP 01</span><h3>초기 상담</h3><p>제품, 시장, 필요한 업무 확인</p></div><div class="step"><span>STEP 02</span><h3>업무 범위 및 견적</h3><p>기간, 산출물과 비용 협의</p></div><div class="step"><span>STEP 03</span><h3>업무 진행</h3><p>조사 및 실무 지원, 중간 공유</p></div><div class="step"><span>STEP 04</span><h3>결과 전달</h3><p>산출물 전달 및 후속 협의</p></div></div></div></section>
 <section class="contact" id="contact"><div class="wrap contact-grid"><div><p class="section-label">CONTACT US</p><h2>해외시장 진출과<br>무역업무, 상담해 보세요.</h2><p style="color:var(--muted)">기업의 상황과 업무 범위에 맞춘 지원 방법을 함께 검토합니다.</p><a class="phone" href="tel:01094216422">010-9421-6422</a><a class="email" href="mailto:bychance@naver.com">bychance@naver.com</a><p class="note" style="margin-top:25px">무역컨설팅 상담 양식으로 직접 문의하거나 전화 및 이메일로 문의하실 수 있습니다.</p></div>
 <form class="form" id="inquiry" method="POST" action="https://formsubmit.co/bychance@naver.com"><h3>무역컨설팅 문의</h3><input type="hidden" name="_subject" value="[다우스] 무역컨설팅 상담 문의"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://kimjunyoung6012-lgtm.github.io/trade-consulting.html?inquiry=sent#contact"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><div><label for="company">회사명 / 담당자</label><input id="company" name="company" required placeholder="회사명 또는 담당자명"></div><div><label for="reply">회신받을 연락처</label><input id="reply" name="reply" required placeholder="이메일 또는 전화번호"></div><div><label for="service">희망 서비스</label><select id="service" name="service" required><option value="">선택해 주세요</option><option>해외시장 조사</option><option>해외 바이어 발굴</option><option>해외영업 이메일 지원</option><option>수출입 실무 지원</option><option>영문 홍보 콘텐츠</option><option>무역업무 아웃소싱</option><option>건별 무역 실무</option><option>해외 바이어 발굴 프로젝트</option><option>월간 무역업무 지원</option><option>HS·FTA 정보 검토</option><option>수출 준비 무료진단</option><option>정부 수출지원사업 상담</option><option>기타 문의</option></select></div><div><label for="details">문의 내용</label><textarea id="details" name="details" required placeholder="제품, 목표 국가, 필요한 업무 등을 입력해 주세요."></textarea></div><label class="trade-consent"><input type="checkbox" required id="trade-consent" name="consent" value="동의"><span>상담 및 견적 회신을 위한 연락처와 문의 내용 수집·이용에 동의합니다. 온라인 전송은 FormSubmit을 통해 처리되며 제출 내용은 최대 30일 보관될 수 있습니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">처리 안내</a></span></label><button class="btn primary" type="submit">무역 상담 문의 보내기</button><button class="btn secondary" type="button" id="email-inquiry">이메일 앱으로 문의하기</button><p class="note">문의는 bychance@naver.com으로 전달됩니다. 보안 확인이 표시될 수 있습니다. 전송에 문제가 있으면 이메일 앱으로 직접 문의해 주세요.</p><div class="result" id="result" role="status"></div></form></div></section>
-<section class="section trade-map-section" id="trade-sitemap" aria-labelledby="trade-map-heading">
-<div class="wrap">
-<div class="intro"><p class="section-label">SITE MAP</p><h2 id="trade-map-heading">무역컨설팅 사이트맵 검색</h2><p>찾으시는 무역서비스나 실무도구를 검색해 바로 이동하세요.</p></div>
-<div class="dows-map-search">
-<form id="dows-map-search-form" class="dows-map-form" role="search" aria-label="사이트맵 기능 검색">
-<input id="dows-map-query" type="search" placeholder="예: 박람회, 바이어, HS코드, 인보이스" aria-label="사이트맵 검색어" autocomplete="off" enterkeyhint="search" aria-controls="dows-map-results">
-<button type="submit">검색</button>
-</form>
-<div class="dows-map-quick" aria-label="자주 찾는 검색어">
-<span>추천 검색어</span>
-<button type="button" data-map-query="박람회">박람회</button><button type="button" data-map-query="바이어">바이어</button><button type="button" data-map-query="HS코드">HS코드</button><button type="button" data-map-query="환율">환율</button><button type="button" data-map-query="수출바우처">수출바우처</button><button type="button" data-map-query="인보이스">인보이스</button><button type="button" data-map-query="무역용어">무역용어</button>
-</div>
-<p id="dows-map-status" class="dows-map-status" role="status" aria-live="polite"></p>
-<ul id="dows-map-results" class="dows-map-results" aria-label="사이트맵 검색 결과"></ul>
-<noscript><p>검색 기능을 사용하시려면 JavaScript를 활성화하거나 아래 전체 기능 목록을 이용하세요.</p></noscript>
-<details class="dows-map-all"><summary>전체 기능 목록 보기</summary><nav class="trade-map-grid" aria-label="무역컨설팅 기능별 안내"><div class="trade-map-group"><h3>무역컨설팅 서비스</h3><ul><li><a href="#top"><strong>무역컨설팅 전체 소개</strong><span>27년 무역 실무 경험을 바탕으로 제공하는 서비스 전체를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#market-research"><strong>해외시장 조사</strong><span>목표 국가의 시장·경쟁사·유통 구조 조사 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#buyer-discovery"><strong>해외 바이어 발굴</strong><span>수입업체·유통업체 및 잠재 거래처 발굴 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#expo-calendar"><strong>2027년 국내·해외 박람회 일정</strong><span>국내·해외 박람회를 월별·산업별·지역별로 확인하고 달력에 저장.</span><b aria-hidden="true">›</b></a></li><li><a href="#country-market"><strong>국가별 해외시장정보</strong><span>국가별 경제·수입 지표 및 현지 바이어 발굴 채널을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-email"><strong>해외영업 이메일 지원</strong><span>영문 제안, 견적 회신 및 거래처 소통 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="trade-consultant.html"><strong>대표 무역 컨설턴트</strong><span>이기영(KY.Lee) 前 KOTRA 부산지원단 전문위원 소개와 직접 상담 연락처를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#import-export"><strong>수출입 실무 지원</strong><span>수출입 서류·선적·업무 절차와 무역 실무 도구로 이동합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#english-content"><strong>영문 홍보 콘텐츠 제작</strong><span>영문 회사소개서·카탈로그·제품 소개 제작 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-outsourcing"><strong>무역업무 아웃소싱</strong><span>무역 전담 인력이 부족한 기업의 외주 지원 서비스를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#local-export-calendar"><strong>2027 지자체별 수출지원사업 달력</strong><span>지역별 지원사업의 신청 일정, 지원 조건 및 공식 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#local-policy-funds"><strong>2027 수출기업 정책자금·융자 달력</strong><span>자금별 융자 공고·접수 일정과 신청처.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>무료 무역 실무 도구</h3><ul><li><a href="#hs-fta"><strong>HS Code·FTA 조회</strong><span>관세청 품목분류 검색 및 협정세율·원산지 공식 조회 안내를 이용합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-diagnosis"><strong>수출 준비 무료진단</strong><span>8개 항목으로 수출 준비도와 보완 과제를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-support"><strong>정부 수출지원사업</strong><span>수출바우처·해외지사화 등 공식 지원사업 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-library"><strong>자료실 · 무역 실무 양식</strong><span>견적송장, 상업송장, 포장명세서 엑셀 양식을 다운로드합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="trade-glossary.html"><strong>무역용어 사전</strong><span>한글, 영문, 약어로 무역 실무 용어 123개를 검색합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-news"><strong>주요 무역뉴스</strong><span>수출입 정책·해외시장·통상·물류 동향과 뉴스 원문을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#exchange-rate"><strong>원·달러 환율 조회</strong><span>공개 기준 환율과 USD/KRW 환산기를 이용합니다.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>업무 의뢰 및 상담</h3><ul><li><a href="#packages"><strong>업무 의뢰 방식</strong><span>건별 무역 실무, 바이어 발굴, 월간 지원 중 선택합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#process"><strong>진행 절차</strong><span>초기 상담부터 업무 범위·견적·결과 전달까지 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#contact"><strong>무역 상담·견적</strong><span>원하는 무역 서비스와 문의 내용을 입력해 상담을 신청합니다.</span><b aria-hidden="true">›</b></a></li></ul></div></nav></details>
-</div>
-<a class="trade-map-standalone" href="sitemap.html">사이트맵 별도 페이지에서 검색하기</a>
-</div></section>
-</main><footer class="footer"><div class="wrap"><div><strong>DOWS 다우스기업컨텐츠연구소</strong><br><small>글로벌 무역컨설팅 · 해외영업 및 수출입 실무 지원</small></div><small>부산 기반 전국 기업 지원<br>bychance@naver.com<br><a href="#trade-sitemap" style="text-decoration:underline;text-underline-offset:3px">무역컨설팅 사이트맵</a></small></div></footer>
+</main><footer class="footer"><div class="wrap"><div><strong>DOWS 다우스기업컨텐츠연구소</strong><br><small>글로벌 무역컨설팅 · 해외영업 및 수출입 실무 지원</small></div><small>부산 기반 전국 기업 지원<br>bychance@naver.com<br><a href="sitemap.html" style="text-decoration:underline;text-underline-offset:3px">무역컨설팅 사이트맵</a></small></div></footer>
 <div class="dows-footer-map-bar"><div class="wrap"><div class="dows-site-search dows-site-search-right" id="sitemap-nav-search">
 <form class="dows-search-form" role="search" aria-label="하단 사이트맵 기능 검색">
 <input id="dows-nav-map-input" type="search" placeholder="사이트맵 검색" aria-label="하단 사이트맵 검색어" autocomplete="off" aria-controls="dows-nav-map-panel" enterkeyhint="search">
@@ -691,7 +672,7 @@ html{scroll-padding-top:155px}
 <div class="dows-search-panel" id="dows-nav-map-panel" hidden>
 <div class="dows-search-status" id="dows-nav-map-status" role="status" aria-live="polite"></div>
 <ul class="dows-search-results" id="dows-nav-map-results" aria-label="하단 사이트맵 검색 결과"></ul>
-<a class="dows-search-all" href="#trade-sitemap">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
+<a class="dows-search-all" href="sitemap.html">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
 </div>
 </div></div></div>
 <script>
@@ -728,7 +709,7 @@ const items=[
  ['업무 의뢰','#packages','건별 업무·바이어 프로젝트·월간 지원','업무의뢰 견적 가격 비용 요금 서비스신청 의뢰 계약 패키지'],
  ['업무 진행 절차','#process','상담부터 업무 결과 전달까지','진행절차 프로세스 방법 순서 진행 업무절차'],
  ['무역컨설팅 문의','#contact','상담 및 견적 문의','문의 상담 연락 연락처 이메일 전화번호 견적문의 상담신청'],
- ['무역컨설팅 사이트맵','#trade-sitemap','사이트의 전체 메뉴와 기능 안내','사이트맵 sitemap 메뉴 기능 전체메뉴'],
+ ['무역컨설팅 사이트맵','sitemap.html','사이트의 전체 메뉴와 기능 안내','사이트맵 sitemap 메뉴 기능 전체메뉴'],
  ['2027 지자체별 수출지원사업 달력','#local-export-calendar','지역별 수출지원 사업·행사일 및 신청 일정, 지원 내용, 공고 링크','지자체 지방자치단체 수출지원사업 지역별 수출지원 지원금 지원사업 지원정책 달력 지방정부 지방자치 부산 서울 경남 경기 보조금 박람회 지원 해외마케팅 아웃소싱 지방수출 부산경제진흥원 경남테크노파크 BEPA GNTP 경남TP 수출지원기관'],
  ['2027 수산물 수출 정책자금·지원사업','#seafood-funds','해수부·수협·aT·수산무역협회 금융 및 판로','수산물 수산식품 해양수산부 해수부 수협 수협은행 aT 수산무역협회 수출자금 수산발전기금 바우처 수산물 정책자금'],
  ['2027 지자체별 수출기업 정책자금·융자 달력','#local-policy-funds','지역별 대출·운전자금·시설자금·이차보전 신청 및 신규 공고 확인','정책자금 대출 융자 수출기업 수출금융 이차보전 운전자금 시설자금 경영안정자금 수출형기업 부산경제진흥원 경남투자경제진흥원 중진공 지자체 달력']
@@ -752,30 +733,6 @@ const findItems=value=>{
  return {item,score};
  }).filter(Boolean).sort((a,b)=>b.score-a.score).map(entry=>entry.item);
 };
-// The sitemap uses the same indexed titles, aliases and ranking as the header search.
-const mapForm=document.getElementById('dows-map-search-form'),mapInput=document.getElementById('dows-map-query'),mapResults=document.getElementById('dows-map-results'),mapStatus=document.getElementById('dows-map-status');
-const mapQuick=[...document.querySelectorAll('[data-map-query]')];
-let mapComposing=false;
-function renderMap(){
- const query=mapInput.value, active=normalize(query);
- mapResults.replaceChildren();
- mapQuick.forEach(btn=>btn.setAttribute('aria-pressed',String(normalize(btn.dataset.mapQuery)===active)));
- if(!active){mapStatus.textContent='';return;}
- const found=findItems(query).filter(item=>item[1]!=='#trade-sitemap');
- mapStatus.textContent=found.length?'검색 결과 '+found.length+'개':'일치하는 기능이 없습니다. 다른 검색어를 입력해 주세요.';
- for(const item of found){
-  const li=document.createElement('li'),a=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('small'),arrow=document.createElement('b');
-  a.href=item[1];title.textContent=item[0];desc.textContent=item[2];arrow.textContent='›';arrow.setAttribute('aria-hidden','true');
-  a.append(title,desc,arrow);li.append(a);mapResults.append(li);
- }
-}
-mapQuick.forEach(button=>button.addEventListener('click',()=>{mapInput.value=button.dataset.mapQuery;renderMap();mapInput.focus({preventScroll:true});}));
-mapInput.addEventListener('input',e=>{if(!e.isComposing&&!mapComposing)renderMap()});
-mapInput.addEventListener('compositionstart',()=>mapComposing=true);
-mapInput.addEventListener('compositionend',()=>{mapComposing=false;renderMap()});
-mapForm.addEventListener('submit',e=>{e.preventDefault();if(!mapComposing)renderMap()});
-mapInput.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!e.isComposing){const first=mapResults.querySelector('a');if(first){e.preventDefault();first.focus()}}});
-renderMap();
 
 function closeNav(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');toggle.textContent='☰'}
 let navSearches=[];
@@ -785,7 +742,7 @@ function bindNavSearch(root,isSitemap=false){
  function hide(){panel.hidden=true;submit.setAttribute('aria-expanded','false')}
  function render(){
   navSearches.forEach(other=>{if(other.root!==root)other.hide()});
-  const matches=findItems(field.value).filter(item=>!isSitemap||item[1]!=='#trade-sitemap');
+  const matches=findItems(field.value).filter(item=>!isSitemap||item[1]!=='sitemap.html');
   list.replaceChildren();
   status.textContent=normalize(field.value)?(matches.length?'검색 결과 '+matches.length+'개':'일치하는 기능이 없습니다. 다른 검색어를 입력해 주세요.'):'자주 찾는 기능';
   matches.forEach(item=>{
