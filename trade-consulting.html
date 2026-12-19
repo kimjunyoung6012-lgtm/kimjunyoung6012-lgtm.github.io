@@ -439,8 +439,8 @@ html{scroll-padding-top:155px}
       <label>분야<select id="lg-sector"><option value="">전체 분야</option><option>ICT·첨단기술</option><option>바이오·헬스</option><option>뷰티·화장품</option><option>식품·농수산</option><option>소비재·수입상담</option><option>기계·소재·산업</option></select></label>
       <label>수행기관<select id="lg-agency"><option value="">전체 기관</option><option>부산경제진흥원</option><option>경남테크노파크</option></select></label>
       <label>사업명·지역·지원내용 검색<input id="lg-query" type="search" placeholder="예: 부산, 바이어, 물류, 화장품"></label>
-      <button class="lg-btn lg-secondary" id="lg-reset" type="button">초기화</button>
-    </div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px"><button class="lg-btn" id="lg-search-submit" type="button" style="background:#14304d;color:white;border-color:#14304d">검색 결과 보기</button><span id="lg-search-feedback" role="status" aria-live="polite" style="font-size:14px;color:#53677a"></span></div>
+      <button class="lg-btn" id="lg-search-submit" type="button" style="background:#14304d;color:white;border-color:#14304d">검색</button>
+    </div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px"><button class="lg-btn lg-secondary" id="lg-reset" type="button">초기화</button><span id="lg-search-feedback" role="status" aria-live="polite" style="font-size:14px;color:#53677a"></span></div>
     <p class="lg-small"><a class="lg-outsourcing-link" href="#local-policy-funds">2027 지자체별 수출기업 정책자금·대출 일정 보기 ↘</a><a href="#lg-agency-guide">부산경제진흥원 · 경남테크노파크 기관별 지원사업 안내 바로가기 ↘</a></p>
     <div class="lg-mode" role="group" aria-label="달력에 표시할 일정"><button type="button" id="lg-event" aria-pressed="true">2027 사업·행사 일정</button><button type="button" id="lg-apply" aria-pressed="false">2027 신청 일정</button></div>
     <div class="lg-calendar-wrap"><div class="lg-monthbar"><button type="button" id="lg-prev" aria-label="이전 달">‹ 이전</button><strong id="lg-heading">2027년 1월</strong><label class="lg-year" hidden><select id="lg-month" aria-label="월 선택" tabindex="-1"></select></label><button type="button" id="lg-next" aria-label="다음 달">다음 ›</button></div><div class="lg-calendar" id="lg-calendar" aria-label="2027년 수출지원사업 달력"></div><p class="lg-small" id="lg-calendar-help"><span class="lg-cal-dot"></span> 사업·행사 또는 신청일 · 일자를 선택하면 해당 일정을 확인할 수 있습니다.</p></div>
@@ -1182,7 +1182,7 @@ for(let m=1;m<=12;m++){let o=el('option','',m+'월');o.value=m;month.append(o);}
 month.value=1;
 function render(){
  let entries=filtered(),m=Number(month.value),last=new Date(2027,m,0).getDate(),start=date(m,1),end=date(m,last);
- $('lg-search-feedback').textContent='검색 결과 '+entries.length+'건 · 선택 조건은 동시에 적용됩니다.'+(entries.length?' 검색 결과 보기를 누르면 목록으로 이동합니다.':' 초기화 후 조건을 줄여 보세요. 등록된 공고만 검색됩니다.');$('lg-total').textContent=entries.length;$('lg-regions').textContent=new Set(entries.map(p=>p.region)).size;
+ $('lg-search-feedback').textContent='검색 결과 '+entries.length+'건 · 선택 조건은 동시에 적용됩니다.'+(entries.length?' 검색 버튼을 누르면 목록으로 이동합니다.':' 초기화 후 조건을 줄여 보세요. 등록된 공고만 검색됩니다.');$('lg-total').textContent=entries.length;$('lg-regions').textContent=new Set(entries.map(p=>p.region)).size;
  $('lg-active').textContent=entries.filter(p=>status(p)[1]==='open').length;$('lg-upcoming').textContent=entries.filter(p=>status(p)[1]==='planned').length;
  $('lg-event').setAttribute('aria-pressed',String(mode==='event'));$('lg-apply').setAttribute('aria-pressed',String(mode==='apply'));
  $('lg-heading').textContent='2027년 '+m+'월';$('lg-prev').disabled=m===1;$('lg-next').disabled=m===12;
