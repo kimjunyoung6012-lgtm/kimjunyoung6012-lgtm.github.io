@@ -339,6 +339,39 @@ html{scroll-padding-top:155px}
 @media(max-width:900px){#local-export-calendar .lg-filters{grid-template-columns:1fr 1fr}#local-export-calendar .lg-agency-grid{grid-template-columns:1fr}}
 
 </style>
+<style>
+/* Unified monthly calendar: identical day tiles, header, navigation and legend. */
+#local-export-calendar .lg-monthbar,#expo-calendar .expo-monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px;background:#14304d;border-radius:8px 8px 0 0;padding:10px;color:white}
+#local-export-calendar .lg-monthbar strong,#expo-calendar .expo-monthbar strong{font-size:20px;white-space:nowrap;line-height:1.3;font-weight:800;color:#fff}
+#local-export-calendar .lg-monthbar button,#expo-calendar .expo-monthbar button{border:1px solid #ffffff66;color:#fff;background:#ffffff18;border-radius:5px;padding:7px 12px;min-height:42px;font-size:15px;font-weight:700;white-space:nowrap}
+#local-export-calendar .lg-monthbar button:disabled,#expo-calendar .expo-monthbar button:disabled{opacity:.35;cursor:default}
+#local-export-calendar .lg-calendar,#expo-calendar .expo-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border:0;border-radius:0;background:transparent;overflow:visible;margin:0}
+#local-export-calendar .lg-week,#expo-calendar .expo-week{font-size:13px;font-weight:700;text-align:center;color:#53677a;background:transparent;padding:8px 0}
+#local-export-calendar .lg-day,#expo-calendar .expo-day{border:1px solid #dce3eb;border-radius:5px;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#789;background:#f7f9fb;padding:5px 1px;font-size:16px;font-weight:700;line-height:1.25}
+#local-export-calendar .lg-day:disabled,#expo-calendar .expo-day:disabled{opacity:1;cursor:default;color:#789;background:#f7f9fb}
+#local-export-calendar .lg-day.lg-filled,#expo-calendar .expo-day.expo-has{background:#e6f2f8;border-color:#8bb5cd;color:#14304d}
+#local-export-calendar .lg-day[aria-pressed=true],#expo-calendar .expo-day.expo-selected{background:#14304d;color:white;border-color:#14304d;box-shadow:none}
+#local-export-calendar .lg-day small,#expo-calendar .expo-day small{font-size:11px;line-height:1.2;white-space:nowrap;color:#225c80}
+#local-export-calendar .lg-day[aria-pressed=true] small,#expo-calendar .expo-day.expo-selected small{color:#d9edf8}
+#local-export-calendar .lg-empty{background:transparent}
+#local-export-calendar .fund-legend,#local-export-calendar #lg-calendar-help,#expo-calendar .expo-legend{margin:12px 0 16px;display:flex;align-items:center;gap:8px;font-size:14px;color:#53677a}
+#local-export-calendar .fund-dot,#local-export-calendar .lg-cal-dot,#expo-calendar .expo-dot{display:inline-block;width:12px;height:12px;flex-shrink:0;border-radius:3px;background:#e6f2f8;border:1px solid #8bb5cd}
+#local-export-calendar .lg-year{display:none}
+#local-export-calendar .lg-calendar-wrap{max-width:760px;margin:0 auto 24px}
+#local-policy-funds{scroll-margin-top:110px}
+#local-policy-funds .fund-filters{display:grid;grid-template-columns:1fr 1.1fr 1.7fr auto;gap:10px;align-items:end;margin:18px 0}
+#local-policy-funds .fund-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:22px}
+#local-policy-funds #fund-list{grid-template-columns:1fr;max-height:900px;overflow:auto;padding-right:4px}
+#local-policy-funds .fund-month-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#local-policy-funds .fund-month-check button{font-size:12px;padding:7px 4px}
+#local-policy-funds .fund-month-check button[aria-pressed=true]{background:#e6f2f8;border-color:#8bb5cd}
+#local-policy-funds #fund-month-clear[hidden]{display:none}
+#local-policy-funds .lg-mode{flex-wrap:wrap}
+#local-policy-funds .lg-listbar h3{font-size:18px}
+@media(max-width:900px){#local-policy-funds .fund-layout{grid-template-columns:1fr}#local-policy-funds .fund-filters{grid-template-columns:1fr 1fr}#local-policy-funds #fund-list{max-height:none;overflow:visible;padding-right:0}}
+@media(max-width:500px){#local-export-calendar .lg-monthbar strong,#expo-calendar .expo-monthbar strong{font-size:17px}#local-export-calendar .lg-monthbar button,#expo-calendar .expo-monthbar button{font-size:13px;padding:6px 9px}#local-export-calendar .lg-day,#expo-calendar .expo-day{min-height:49px;font-size:14px}#local-export-calendar .lg-day small,#expo-calendar .expo-day small{font-size:10px}#local-policy-funds .fund-filters{grid-template-columns:1fr}#local-policy-funds .fund-month-check{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style>
 </head>
 <body>
 
@@ -376,7 +409,7 @@ html{scroll-padding-top:155px}
 <article class="service" id="export-email"><img class="trade-photo" src="dows-trade-service-3.webp" alt="해외 거래처에 영문 이메일을 작성하는 무역 담당자 (AI 연출 이미지)" width="640" height="360" loading="lazy" decoding="async"><h3>해외영업 이메일 지원</h3><p>영문 커뮤니케이션을 통해 기업의 해외영업을 지원합니다.</p><ul><li>영문 거래 제안·문의 작성</li><li>바이어 회신 대응 지원</li><li>견적·후속 연락 관리</li></ul><div class="service-tools-links"><a href="trade-consultant.html">대표 무역 컨설턴트</a></div><button data-service="해외영업 이메일 지원">이 서비스 문의하기</button></article>
 <article class="service" id="import-export"><img class="trade-photo" src="dows-trade-service-4.webp" alt="수출입 서류와 항만 컨테이너를 확인하는 업무 (AI 연출 이미지)" width="640" height="360" loading="lazy" decoding="async"><h3>수출입 실무 지원</h3><p>일상적인 무역사무와 서류 업무의 부담을 줄입니다.</p><ul><li>인보이스·패킹리스트 작성 지원</li><li>거래 일정 및 선적 관리</li><li>수출입 업무 프로세스 정리</li></ul><div class="service-tools-links"><a href="#hs-fta">HS Code · FTA 조회</a><a href="#export-diagnosis">수출 준비 무료진단</a><a href="#export-support">정부 수출지원사업</a><a href="#contact">무역 상담</a><a href="#trade-library">자료실</a></div><button data-service="수출입 실무 지원">이 서비스 문의하기</button></article>
 <article class="service" id="english-content"><img class="trade-photo" src="dows-trade-service-5.webp" alt="영문 제품 카탈로그와 기업 홍보자료 제작 (AI 연출 이미지)" width="640" height="360" loading="lazy" decoding="async"><h3>영문 홍보 콘텐츠 제작</h3><p>해외 고객이 이해하기 쉬운 기업 및 제품 소개를 만듭니다.</p><ul><li>영문 회사소개서·카탈로그</li><li>제품 소개 콘텐츠</li><li>해외영업용 랜딩페이지</li></ul><button data-service="영문 홍보 콘텐츠">이 서비스 문의하기</button></article>
-<article class="service" id="trade-outsourcing"><img class="trade-photo" src="dows-trade-service-6.webp" alt="무역 실무 지원을 위한 사무 환경과 협업 (AI 연출 이미지)" width="640" height="360" loading="lazy" decoding="async"><h3>무역업무 아웃소싱</h3><p>전담 무역 인력이 부족한 중소기업을 위한 업무 지원입니다.</p><ul><li>정기적인 수출입 사무 지원</li><li>해외 거래처 커뮤니케이션</li><li>수출지원사업 정보 탐색</li></ul><a class="lg-outsourcing-link" href="#local-export-calendar">2027 지자체별 수출지원사업 달력 ↗</a><button data-service="무역업무 아웃소싱">이 서비스 문의하기</button></article>
+<article class="service" id="trade-outsourcing"><img class="trade-photo" src="dows-trade-service-6.webp" alt="무역 실무 지원을 위한 사무 환경과 협업 (AI 연출 이미지)" width="640" height="360" loading="lazy" decoding="async"><h3>무역업무 아웃소싱</h3><p>전담 무역 인력이 부족한 중소기업을 위한 업무 지원입니다.</p><ul><li>정기적인 수출입 사무 지원</li><li>해외 거래처 커뮤니케이션</li><li>수출지원사업 정보 탐색</li></ul><a class="lg-outsourcing-link" href="#local-export-calendar">2027 지자체별 수출지원사업 달력 ↗</a><a class="lg-outsourcing-link" href="#local-policy-funds">2027 수출기업 정책자금·융자 달력 ↗</a><button data-service="무역업무 아웃소싱">이 서비스 문의하기</button></article>
 </div></div></section>
 <section class="section" id="local-export-calendar" aria-labelledby="local-export-title"><div class="wrap">
   <div class="intro"><p class="section-label">TRADE OUTSOURCING · LOCAL EXPORT SUPPORT</p><h2 id="local-export-title">2027 지자체별 수출지원사업 달력</h2><p>지역 중소기업의 해외 판로개척, 전시회 참가 및 수출 관련 지원사업을 조회하세요. 사업·행사 일정과 모집 신청기간을 구분해 확인할 수 있습니다.</p></div>
@@ -390,13 +423,43 @@ html{scroll-padding-top:155px}
       <label>사업명·지역·지원내용 검색<input id="lg-query" type="search" placeholder="예: 부산, 바이어, 물류, 화장품"></label>
       <button class="lg-btn lg-secondary" id="lg-reset" type="button">초기화</button>
     </div>
-    <p class="lg-small"><a href="#lg-agency-guide">부산경제진흥원 · 경남테크노파크 기관별 지원사업 안내 바로가기 ↘</a></p>
+    <p class="lg-small"><a class="lg-outsourcing-link" href="#local-policy-funds">2027 지자체별 수출기업 정책자금·대출 일정 보기 ↘</a><a href="#lg-agency-guide">부산경제진흥원 · 경남테크노파크 기관별 지원사업 안내 바로가기 ↘</a></p>
     <div class="lg-mode" role="group" aria-label="달력에 표시할 일정"><button type="button" id="lg-event" aria-pressed="true">2027 사업·행사 일정</button><button type="button" id="lg-apply" aria-pressed="false">2027 신청 일정</button></div>
-    <div class="lg-monthbar"><button class="lg-btn lg-secondary" type="button" id="lg-prev" aria-label="이전 달">‹</button><label class="lg-year">2027년 <select id="lg-month" aria-label="월 선택"></select></label><button class="lg-btn lg-secondary" type="button" id="lg-next" aria-label="다음 달">›</button></div>
-    <p class="lg-small" id="lg-calendar-help">날짜를 누르면 해당 날짜의 사업을 목록에서 확인할 수 있습니다.</p>
-    <div class="lg-calendar" id="lg-calendar" aria-label="2027년 수출지원사업 달력"></div>
+    <div class="lg-calendar-wrap"><div class="lg-monthbar"><button type="button" id="lg-prev" aria-label="이전 달">‹ 이전</button><strong id="lg-heading">2027년 1월</strong><label class="lg-year" hidden><select id="lg-month" aria-label="월 선택" tabindex="-1"></select></label><button type="button" id="lg-next" aria-label="다음 달">다음 ›</button></div><div class="lg-calendar" id="lg-calendar" aria-label="2027년 수출지원사업 달력"></div><p class="lg-small" id="lg-calendar-help"><span class="lg-cal-dot"></span> 사업·행사 또는 신청일 · 일자를 선택하면 해당 일정을 확인할 수 있습니다.</p></div>
     <div class="lg-listbar"><h3 id="lg-list-title">사업 세부내역</h3><label><span class="lg-sr">사업 목록 범위</span><select id="lg-listmode"><option value="month">선택 월·날짜</option><option value="all">전체 등록사업</option><option value="open">신청 접수 중·예정</option><option value="pre">2026년 사전접수</option><option value="undated">사업 일정 미공개</option></select></label></div>
     <p id="lg-results" class="lg-small" role="status" aria-live="polite"></p><div id="lg-list" class="lg-list"></div>
+<section id="local-policy-funds" class="lg-agency-guide" aria-labelledby="fund-title">
+<h3 id="fund-title">2027 지자체별 수출기업 정책자금·융자 달력</h3>
+<p>수출기업 전용·우대 융자부터 일반 중소기업 운전·시설자금까지 지역별로 확인하세요.</p>
+<div class="lg-summary"><div><strong id="fund-count">27</strong><span>조회 대상 사업</span></div><div><strong id="fund-regions">16</strong><span>지역 분류</span></div><div><strong id="fund-confirmed">2</strong><span>2027 접수일 확인</span></div><div><strong id="fund-plan">1</strong><span>2027 통합공고 계획</span></div></div>
+<p class="lg-notice"><strong>자료 확인일 2026.12.19</strong> · 날짜 칸은 공식적으로 확인된 2027년 사업의 신청기간만 표시합니다. 2026년 사례와 공고 확인 시기는 별도로 표시하며, 실제 2027년 접수일이나 대출 가능성을 뜻하지 않습니다. 융자는 상환 의무가 있고, 이차보전은 대출이자 일부 지원입니다. 한도·금리·심사·예산 소진 여부는 반드시 개별 공고와 취급 금융기관에서 확인하세요.</p>
+<div class="fund-filters">
+<label>지역<select id="fund-region"><option value="">전체 지역·전국</option></select></label>
+<label>자금 종류<select id="fund-kind"><option value="">전체 자금</option><option>수출 특화</option><option>수출 우대</option><option>수출 가능 농수산식품 자금</option><option>일반기업 자금</option></select></label>
+<label>사업명·기관·지원내용<input id="fund-query" type="search" placeholder="예: 부산경제진흥원, 수출, 운전자금"></label>
+<button class="lg-btn lg-secondary" id="fund-reset" type="button">초기화</button>
+</div>
+<div class="lg-mode" role="group" aria-label="정책자금 정보 유형">
+<button id="fund-mode-month" type="button" aria-pressed="true">월별 일정·공고 확인</button><button id="fund-mode-all" type="button" aria-pressed="false">전체 사업 안내</button><button id="fund-mode-confirmed" type="button" aria-pressed="false">2027 공고만</button>
+</div>
+<div class="fund-layout">
+<div>
+ <div class="lg-monthbar fund-monthbar"><button id="fund-prev" type="button" aria-label="이전 달">‹ 이전</button><strong id="fund-heading">2027년 1월</strong><button id="fund-next" type="button" aria-label="다음 달">다음 ›</button></div>
+ <div class="lg-calendar" id="fund-calendar" aria-label="2027년 정책자금 신청 달력"></div>
+ <p class="fund-legend"><span class="fund-dot"></span> 공식 신청기간 · 날짜를 선택하면 해당 공고를 확인할 수 있습니다.</p>
+ <p class="lg-notice" id="fund-check-month">2027년 월별 공고 확인 정보</p>
+ <div id="fund-check-buttons" class="fund-month-check"></div>
+</div>
+<div>
+ <div class="lg-listbar"><h3 id="fund-list-title">1월 신청·공고 확인</h3><button class="lg-btn lg-secondary" id="fund-month-clear" type="button" hidden>월 전체 보기</button></div>
+ <p id="fund-results" class="lg-small" role="status" aria-live="polite"></p>
+ <div id="fund-list" class="lg-list"></div>
+</div>
+</div>
+<div class="lg-support"><div><h3>정책자금 신청 전 준비사항</h3><p>사업자등록증, 재무제표, 국세·지방세 납세증명, 수출실적증명 및 자금 사용계획을 준비하고 금융기관의 대출 가능 여부를 확인하세요. 필요 서류는 사업별로 다릅니다.</p></div><a class="lg-btn lg-secondary" href="https://www.bizinfo.go.kr/" target="_blank" rel="noopener noreferrer">기업마당 최신 공고 ↗</a></div>
+<noscript>정책자금 달력을 보려면 JavaScript를 활성화해 주세요.</noscript>
+</section>
+
 <div class="lg-agency-guide" id="lg-agency-guide">
   <h3>부산경제진흥원 · 경남테크노파크 수출지원 정보</h3>
   <p class="lg-notice">각 기관의 주요 수출·해외마케팅 업무와 이전 연도 공고를 참고할 수 있습니다. <strong>아래 2026년 사례는 2027년 확정 공고가 아닙니다.</strong> 신규 발표 전에는 달력의 사업기간 및 접수 건수에 포함하지 않습니다.</p>
@@ -575,7 +638,7 @@ html{scroll-padding-top:155px}
 <p id="dows-map-status" class="dows-map-status" role="status" aria-live="polite"></p>
 <ul id="dows-map-results" class="dows-map-results" aria-label="사이트맵 검색 결과"></ul>
 <noscript><p>검색 기능을 사용하시려면 JavaScript를 활성화하거나 아래 전체 기능 목록을 이용하세요.</p></noscript>
-<details class="dows-map-all"><summary>전체 기능 목록 보기</summary><nav class="trade-map-grid" aria-label="무역컨설팅 기능별 안내"><div class="trade-map-group"><h3>무역컨설팅 서비스</h3><ul><li><a href="#top"><strong>무역컨설팅 전체 소개</strong><span>27년 무역 실무 경험을 바탕으로 제공하는 서비스 전체를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#market-research"><strong>해외시장 조사</strong><span>목표 국가의 시장·경쟁사·유통 구조 조사 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#buyer-discovery"><strong>해외 바이어 발굴</strong><span>수입업체·유통업체 및 잠재 거래처 발굴 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#expo-calendar"><strong>2027년 국내·해외 박람회 일정</strong><span>국내·해외 박람회를 월별·산업별·지역별로 확인하고 달력에 저장.</span><b aria-hidden="true">›</b></a></li><li><a href="#country-market"><strong>국가별 해외시장정보</strong><span>국가별 경제·수입 지표 및 현지 바이어 발굴 채널을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-email"><strong>해외영업 이메일 지원</strong><span>영문 제안, 견적 회신 및 거래처 소통 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="trade-consultant.html"><strong>대표 무역 컨설턴트</strong><span>이기영(KY.Lee) 前 KOTRA 부산지원단 전문위원 소개와 직접 상담 연락처를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#import-export"><strong>수출입 실무 지원</strong><span>수출입 서류·선적·업무 절차와 무역 실무 도구로 이동합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#english-content"><strong>영문 홍보 콘텐츠 제작</strong><span>영문 회사소개서·카탈로그·제품 소개 제작 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-outsourcing"><strong>무역업무 아웃소싱</strong><span>무역 전담 인력이 부족한 기업의 외주 지원 서비스를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#local-export-calendar"><strong>2027 지자체별 수출지원사업 달력</strong><span>지역별 지원사업의 신청 일정, 지원 조건 및 공식 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>무료 무역 실무 도구</h3><ul><li><a href="#hs-fta"><strong>HS Code·FTA 조회</strong><span>관세청 품목분류 검색 및 협정세율·원산지 공식 조회 안내를 이용합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-diagnosis"><strong>수출 준비 무료진단</strong><span>8개 항목으로 수출 준비도와 보완 과제를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-support"><strong>정부 수출지원사업</strong><span>수출바우처·해외지사화 등 공식 지원사업 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-library"><strong>자료실 · 무역 실무 양식</strong><span>견적송장, 상업송장, 포장명세서 엑셀 양식을 다운로드합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-news"><strong>주요 무역뉴스</strong><span>수출입 정책·해외시장·통상·물류 동향과 뉴스 원문을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#exchange-rate"><strong>원·달러 환율 조회</strong><span>공개 기준 환율과 USD/KRW 환산기를 이용합니다.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>업무 의뢰 및 상담</h3><ul><li><a href="#packages"><strong>업무 의뢰 방식</strong><span>건별 무역 실무, 바이어 발굴, 월간 지원 중 선택합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#process"><strong>진행 절차</strong><span>초기 상담부터 업무 범위·견적·결과 전달까지 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#contact"><strong>무역 상담·견적</strong><span>원하는 무역 서비스와 문의 내용을 입력해 상담을 신청합니다.</span><b aria-hidden="true">›</b></a></li></ul></div></nav></details>
+<details class="dows-map-all"><summary>전체 기능 목록 보기</summary><nav class="trade-map-grid" aria-label="무역컨설팅 기능별 안내"><div class="trade-map-group"><h3>무역컨설팅 서비스</h3><ul><li><a href="#top"><strong>무역컨설팅 전체 소개</strong><span>27년 무역 실무 경험을 바탕으로 제공하는 서비스 전체를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#market-research"><strong>해외시장 조사</strong><span>목표 국가의 시장·경쟁사·유통 구조 조사 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#buyer-discovery"><strong>해외 바이어 발굴</strong><span>수입업체·유통업체 및 잠재 거래처 발굴 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#expo-calendar"><strong>2027년 국내·해외 박람회 일정</strong><span>국내·해외 박람회를 월별·산업별·지역별로 확인하고 달력에 저장.</span><b aria-hidden="true">›</b></a></li><li><a href="#country-market"><strong>국가별 해외시장정보</strong><span>국가별 경제·수입 지표 및 현지 바이어 발굴 채널을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-email"><strong>해외영업 이메일 지원</strong><span>영문 제안, 견적 회신 및 거래처 소통 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="trade-consultant.html"><strong>대표 무역 컨설턴트</strong><span>이기영(KY.Lee) 前 KOTRA 부산지원단 전문위원 소개와 직접 상담 연락처를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#import-export"><strong>수출입 실무 지원</strong><span>수출입 서류·선적·업무 절차와 무역 실무 도구로 이동합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#english-content"><strong>영문 홍보 콘텐츠 제작</strong><span>영문 회사소개서·카탈로그·제품 소개 제작 지원을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-outsourcing"><strong>무역업무 아웃소싱</strong><span>무역 전담 인력이 부족한 기업의 외주 지원 서비스를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#local-export-calendar"><strong>2027 지자체별 수출지원사업 달력</strong><span>지역별 지원사업의 신청 일정, 지원 조건 및 공식 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#local-policy-funds"><strong>2027 수출기업 정책자금·융자 달력</strong><span>자금별 융자 공고·접수 일정과 신청처.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>무료 무역 실무 도구</h3><ul><li><a href="#hs-fta"><strong>HS Code·FTA 조회</strong><span>관세청 품목분류 검색 및 협정세율·원산지 공식 조회 안내를 이용합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-diagnosis"><strong>수출 준비 무료진단</strong><span>8개 항목으로 수출 준비도와 보완 과제를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#export-support"><strong>정부 수출지원사업</strong><span>수출바우처·해외지사화 등 공식 지원사업 공고를 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-library"><strong>자료실 · 무역 실무 양식</strong><span>견적송장, 상업송장, 포장명세서 엑셀 양식을 다운로드합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#trade-news"><strong>주요 무역뉴스</strong><span>수출입 정책·해외시장·통상·물류 동향과 뉴스 원문을 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#exchange-rate"><strong>원·달러 환율 조회</strong><span>공개 기준 환율과 USD/KRW 환산기를 이용합니다.</span><b aria-hidden="true">›</b></a></li></ul></div><div class="trade-map-group"><h3>업무 의뢰 및 상담</h3><ul><li><a href="#packages"><strong>업무 의뢰 방식</strong><span>건별 무역 실무, 바이어 발굴, 월간 지원 중 선택합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#process"><strong>진행 절차</strong><span>초기 상담부터 업무 범위·견적·결과 전달까지 확인합니다.</span><b aria-hidden="true">›</b></a></li><li><a href="#contact"><strong>무역 상담·견적</strong><span>원하는 무역 서비스와 문의 내용을 입력해 상담을 신청합니다.</span><b aria-hidden="true">›</b></a></li></ul></div></nav></details>
 </div>
 <a class="trade-map-standalone" href="sitemap.html">사이트맵 별도 페이지에서 검색하기</a>
 </div></section>
@@ -612,7 +675,8 @@ const items=[
  ['업무 진행 절차','#process','상담부터 업무 결과 전달까지','진행절차 프로세스 방법 순서 진행 업무절차'],
  ['무역컨설팅 문의','#contact','상담 및 견적 문의','문의 상담 연락 연락처 이메일 전화번호 견적문의 상담신청'],
  ['무역컨설팅 사이트맵','#trade-sitemap','사이트의 전체 메뉴와 기능 안내','사이트맵 sitemap 메뉴 기능 전체메뉴'],
- ['2027 지자체별 수출지원사업 달력','#local-export-calendar','지역별 수출지원 사업·행사일 및 신청 일정, 지원 내용, 공고 링크','지자체 지방자치단체 수출지원사업 지역별 수출지원 지원금 지원사업 지원정책 달력 지방정부 지방자치 부산 서울 경남 경기 보조금 박람회 지원 해외마케팅 아웃소싱 지방수출 부산경제진흥원 경남테크노파크 BEPA GNTP 경남TP 수출지원기관']
+ ['2027 지자체별 수출지원사업 달력','#local-export-calendar','지역별 수출지원 사업·행사일 및 신청 일정, 지원 내용, 공고 링크','지자체 지방자치단체 수출지원사업 지역별 수출지원 지원금 지원사업 지원정책 달력 지방정부 지방자치 부산 서울 경남 경기 보조금 박람회 지원 해외마케팅 아웃소싱 지방수출 부산경제진흥원 경남테크노파크 BEPA GNTP 경남TP 수출지원기관'],
+ ['2027 지자체별 수출기업 정책자금·융자 달력','#local-policy-funds','지역별 대출·운전자금·시설자금·이차보전 신청 및 신규 공고 확인','정책자금 대출 융자 수출기업 수출금융 이차보전 운전자금 시설자금 경영안정자금 수출형기업 부산경제진흥원 경남투자경제진흥원 중진공 지자체 달력']
 ];
 const normalize=value=>String(value).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
 const findItems=value=>{
@@ -1082,13 +1146,13 @@ function render(){
  $('lg-total').textContent=entries.length;$('lg-regions').textContent=new Set(entries.map(p=>p.region)).size;
  $('lg-active').textContent=entries.filter(p=>status(p)[1]==='open').length;$('lg-upcoming').textContent=entries.filter(p=>status(p)[1]==='planned').length;
  $('lg-event').setAttribute('aria-pressed',String(mode==='event'));$('lg-apply').setAttribute('aria-pressed',String(mode==='apply'));
- $('lg-prev').disabled=m===1;$('lg-next').disabled=m===12;
+ $('lg-heading').textContent='2027년 '+m+'월';$('lg-prev').disabled=m===1;$('lg-next').disabled=m===12;
  const cal=$('lg-calendar');cal.replaceChildren();
  ['일','월','화','수','목','금','토'].forEach(d=>cal.append(el('div','lg-week',d)));
  for(let i=0;i<new Date(2027,m-1,1).getDay();i++)cal.append(el('div','lg-empty'));
  for(let d=1;d<=last;d++){
   let key=date(m,d),n=entries.filter(p=>overlaps(p,key,key)).length;
-  let button=el('button','lg-day'+(n?' lg-filled':''));button.type='button';button.setAttribute('aria-pressed',String(selected===key));button.setAttribute('aria-label',m+'월 '+d+'일 '+n+'건');
+  let button=el('button','lg-day'+(n?' lg-filled':''));button.type='button';button.disabled=!n;button.setAttribute('aria-pressed',String(selected===key));button.setAttribute('aria-label',m+'월 '+d+'일 '+n+'건');
   button.append(el('span','',d));if(n)button.append(el('small','',n+'건'));
   button.addEventListener('click',()=>{selected=selected===key?'':key;listmode.value='month';render();});cal.append(button);
  }
@@ -1119,6 +1183,696 @@ $('lg-apply').addEventListener('click',()=>{mode='apply';changeMonth();});
 $('lg-reset').addEventListener('click',()=>{region.value='';sector.value='';agency.value='';query.value='';month.value=1;mode='event';changeMonth();});
 document.querySelectorAll('[data-lg-agency]').forEach(button=>button.addEventListener('click',()=>{region.value='';sector.value='';query.value='';agency.value=button.dataset.lgAgency;selected='';listmode.value='all';render();$('lg-list-title').scrollIntoView({block:'start',behavior:'smooth'});}));
 render();
+})();
+
+</script>
+<script type="application/json" id="fund-data">[
+  {
+    "region": "전남광주",
+    "local": "여수시",
+    "title": "2027 농어촌진흥기금 융자사업",
+    "kind": "수출 가능 농수산식품 자금",
+    "state": "confirmed",
+    "months": [
+      1
+    ],
+    "period": "2026.12.10 ~ 2027.01.15",
+    "target": "전남권 농어업인·농어업법인·식품가공·농수산식품 수출업자 등; 사업자 대표 및 거주·업종 요건 확인",
+    "support": "시설·운영자금 융자. 시행지침(안) 기준 수출·가공·유통사업자 최대 10억원, 연 1%; 최종 지침 확인",
+    "agency": "여수시 농업정책과",
+    "method": "사업장·농지 관할 읍·면·동에 신청서, 사업계획서, 대출가능금액 산정내역 등 제출",
+    "url": "https://www.yeosu.go.kr/agr/notice/agr_notice?idx=585995&mode=view",
+    "portal": "",
+    "contact": "061-659-4406",
+    "start": "2026-12-10",
+    "end": "2027-01-15",
+    "note": "여수시 공식 신청 안내 확인. 시·군마다 접수 마감일이 다를 수 있음. 지침의 세부 조건은 첨부 원문 확인."
+  },
+  {
+    "region": "경북",
+    "local": "경상북도",
+    "title": "2027 농어촌진흥기금 지원사업",
+    "kind": "일반기업 자금",
+    "state": "confirmed",
+    "months": [],
+    "period": "2026.09.21 ~ 2026.10.27 (사전접수 마감)",
+    "target": "경북 농어업인·농어업법인·관련 기업체 및 유치협약 농수산식품기업 등",
+    "support": "운영·시설·스마트팜 등 융자; 개인 최대 2억원, 법인 최대 5억원",
+    "agency": "경상북도",
+    "method": "시군 농업정책 담당부서 또는 읍면동 행정복지센터",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126793",
+    "portal": "",
+    "contact": "",
+    "start": "2026-09-21",
+    "end": "2026-10-27",
+    "note": "수출전용 사업은 아님. 2027년 사업이나 신청은 2026년 종료."
+  },
+  {
+    "region": "전남광주",
+    "local": "화순군",
+    "title": "2027 농어촌진흥기금 융자사업 (원문 재확인 필요)",
+    "kind": "수출 가능 농수산식품 자금",
+    "state": "unverified",
+    "months": [
+      1
+    ],
+    "period": "2026.12.10 ~ 2027.01.08 (2차 출처 안내)",
+    "target": "농수산식품 수출업자 등; 화순군 거주 및 세부 자격요건",
+    "support": "수출·가공·유통사업자 최대 10억원으로 안내됨; 공식 지침에서 금리·상환 확인",
+    "agency": "화순군",
+    "method": "주소지 읍·면 행정복지센터 방문",
+    "url": "https://vster.kr/programs/76558",
+    "portal": "https://eminwon.hwasun.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?Key=B_Subject&context=NTIS&countYn=Y&homepage_pbs_yn=Y&initValue=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=39731&not_ancmt_se_code=01%2C02%2C03%2C04%2C05&ofr_pageSize=10&subCheck=Y&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0",
+    "contact": "",
+    "start": "",
+    "end": "",
+    "note": "공고 요약에서 확인했으나 공식 원문 직접 열람 불가. 확정일 달력 건수에서 제외."
+  },
+  {
+    "region": "전국",
+    "local": "전국 공통",
+    "title": "2027 중소기업 수출기업 융자 (중진공)",
+    "kind": "수출 특화",
+    "state": "plan",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "period": "매월 접수 계획(예산 소진 시 마감), 개별 융자 공고: 2026년 12월 예정",
+    "target": "내수·수출 중소기업(수출초보, 수출지원사업 참여, 기술수출 등)",
+    "support": "총 2,369억원, 약 1,200개사; 기업별 연 30억원 이내(운전 10억원), 시설 10년·운전 5년 이내, 정책자금 기준 변동금리; 세부 공고 우선",
+    "agency": "중소벤처기업부·중소벤처기업진흥공단",
+    "method": "중진공 누리집 정책자금 온라인 접수",
+    "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1073228&cbIdx=310",
+    "portal": "https://www.kosmes.or.kr",
+    "contact": "1811-3655",
+    "start": "",
+    "end": "",
+    "note": "2027 통합공고(2026.12.10) 발표 기준. 월별 정확한 접수일은 개별공고 확인. 지자체 자체 사업과 별도."
+  },
+  {
+    "region": "부산",
+    "local": "부산광역시",
+    "title": "글로벌 리스크 대응 특별자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      4
+    ],
+    "period": "2026.04.08~04.10 (09~17시)",
+    "target": "부산에 본사·주사업장, 최근 6개월 수출 또는 수입 실적 증빙 필요",
+    "support": "운전자금 기업당 10억원, 이차보전 2%p(2026 수출지원정책); 중복·제외 요건 확인",
+    "agency": "부산경제진흥원",
+    "method": "자금지원시스템 온라인 신청, 수출입필증·사업자등록·납세 증명·재무자료 등",
+    "url": "https://capital.bepa.kr/bepa/capital/view.do?capitalIdx=245&mId=42&page=1",
+    "portal": "https://capital.bepa.kr",
+    "contact": "051-728-8046",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "부산",
+    "local": "부산광역시",
+    "title": "관세피해기업 특별자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      4
+    ],
+    "period": "2026.04월 변경공고; 차수별 모집",
+    "target": "부산 중소기업, 최근 6개월 수출입 실적 등 공고 요건",
+    "support": "기업당 8억원, 이차보전 2%p(2026 수출지원정책); 기존 융자 중복 확인",
+    "agency": "부산경제진흥원",
+    "method": "자금지원시스템 공고 확인",
+    "url": "https://trade.bepa.kr/info/notice/view?seq=205",
+    "portal": "https://capital.bepa.kr",
+    "contact": "051-728-8046",
+    "start": "",
+    "end": "",
+    "note": "이전 연도 특별자금이므로 연장·재개 여부 미정."
+  },
+  {
+    "region": "부산",
+    "local": "부산광역시",
+    "title": "중소기업 운전자금·육성자금",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "period": "2026 운전 1월 1차, 3월 이후 차수별; 육성 2·4·6·8·10월 등",
+    "target": "부산 소재 중소기업, 지원 업종과 자격 충족",
+    "support": "2026 기본 운전 최대 8억원; 시설 최대 18억원(우대 별도). 해당 회차별 조건 확인",
+    "agency": "부산경제진흥원",
+    "method": "자금지원시스템에서 공고 확인",
+    "url": "https://capital.bepa.kr/bepa/capital/view.do?capitalIdx=235&mId=42",
+    "portal": "https://capital.bepa.kr",
+    "contact": "051-728-8046",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "경남",
+    "local": "경상남도",
+    "title": "중소기업육성자금 수출기업 특별자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "period": "2026 분기별(1·4·7·10월); 10월 특별자금 접수 10.13~10.15 사례",
+    "target": "최근 2년 누적 수출 200만 달러 이상 경남 중소기업(특별자금)",
+    "support": "2026 수출기업 특별자금 총 800억원, 이차보전 2%p; 일반자금 금리 우대 0.5%p 및 평가가점 2점",
+    "agency": "경남투자경제진흥원",
+    "method": "중소기업육성자금 온라인 신청",
+    "url": "https://www.giba.or.kr/fe/bizinfo/bizannounce/NR_view.do?bbsCd=11&bizAnnoSeq=897",
+    "portal": "https://www.gibamoney.go.kr",
+    "contact": "055-230-2901~3",
+    "start": "",
+    "end": "",
+    "note": "공고별 개별한도 및 수출기업 자금 배정 여부 확인."
+  },
+  {
+    "region": "경남",
+    "local": "경상남도",
+    "title": "수출유망 중소기업 대출 추천",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "period": "2026 매월 1~25일 내외 (자료 기준)",
+    "target": "경남 기업, 재무·수출 조건 각각 1개 이상 충족",
+    "support": "최대 40억원 융자 추천; 운전 1년·시설 5년 이내, 담보·보증 및 은행 심사 별도",
+    "agency": "한국무역협회 경남지역본부",
+    "method": "지역본부 공고 확인 후 이메일 신청",
+    "url": "https://www.changwon.go.kr/cwportal/_res/biz/data/pdf/p11159_down01_2026_1.pdf#page=357",
+    "portal": "https://gn.kita.net",
+    "contact": "055-282-4115",
+    "start": "",
+    "end": "",
+    "note": "지자체 자체 정책자금이 아닌 지역 유관기관 금융지원."
+  },
+  {
+    "region": "서울",
+    "local": "서울특별시",
+    "title": "중소기업육성자금",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1
+    ],
+    "period": "2026.01.05 공고, 예산 소진 시까지",
+    "target": "서울 소재 중소기업·소상공인, 자금별 요건",
+    "support": "직접융자·시중은행협력자금; 수출기업도 일반 지원 요건 충족 시 신청 가능",
+    "agency": "서울신용보증재단",
+    "method": "재단 웹·모바일앱·방문",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117111",
+    "portal": "https://www.seoulshinbo.co.kr",
+    "contact": "1577-6119",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "경기",
+    "local": "경기도",
+    "title": "중소기업육성자금 수출형기업 운전자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      1,
+      4
+    ],
+    "period": "2026 연간계획, 04.01 변경 공고 (예산 소진 시까지)",
+    "target": "경기 소재 중소기업, 최근 1년 수출실적 보유 등 별도 요건",
+    "support": "수출형기업 운전자금 이차보전 1.7%p(2026 안내 기준), 신규 한도·금리 원문 확인",
+    "agency": "경기신용보증재단",
+    "method": "경기기업비서 공고에서 신청절차 확인",
+    "url": "https://egbiz.or.kr/sp/supportPrjDtl.do?bizCyclId=PD000000053262&listUrl=supportPrjCatList",
+    "portal": "https://egbiz.or.kr",
+    "contact": "",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "인천",
+    "local": "인천광역시",
+    "title": "중동 수출 중소기업 긴급 경영안정자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      3
+    ],
+    "period": "2026.03.30 공고 ~ 예산 소진",
+    "target": "최근 1년 내 중동 수출실적 또는 중동 수출기업 거래실적 등",
+    "support": "기업당 5억원 이내(매출 1/3 한도), 1년 만기 일시상환, 이차보전 2%p",
+    "agency": "인천테크노파크",
+    "method": "Biz OK 온라인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120138",
+    "portal": "https://bizok.incheon.go.kr",
+    "contact": "032-260-0661~4",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "인천",
+    "local": "인천광역시",
+    "title": "중소기업육성자금 수출형기업 이차보전",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      2,
+      4
+    ],
+    "period": "2026 연간계획 및 4월 추가접수 공고",
+    "target": "인천 관내 제조업 등 대상 업종의 수출기업, FTA 인증 수출기업 등",
+    "support": "2026 수출기업 한도 30억원 및 우대 0.2%p(세부 구분별 차등); FTA인증 10억원·0.5%p 우대 사례",
+    "agency": "인천테크노파크",
+    "method": "Biz OK에서 회차별 공고 확인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118017",
+    "portal": "https://bizok.incheon.go.kr",
+    "contact": "032-260-0661~4",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "대구",
+    "local": "대구광역시",
+    "title": "중소기업경영안정자금 수출기업 지원",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      1,
+      11
+    ],
+    "period": "2026 연간계획 1월, 11.06 3차 변경 공고",
+    "target": "대구 소재 중소·중견·소상공인 중 수출기업 자금 요건 충족",
+    "support": "은행 대출이자 지원; 기업 구분별 융자한도·이차보전율 공고문 참조",
+    "agency": "대구신용보증재단",
+    "method": "자금별 지정 접수처 방문",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127748",
+    "portal": "",
+    "contact": "053-564-2900",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "대전",
+    "local": "대전광역시",
+    "title": "중소기업 경영안정자금 (수출기업 한도 우대)",
+    "kind": "수출 우대",
+    "state": "reference",
+    "months": [
+      1,
+      7
+    ],
+    "period": "2026 상반기 1.23 공고, 예산 소진 시까지",
+    "target": "대전 본사·사업장 소재 중소기업, 수출 실적 요건 등",
+    "support": "수출기업 최대 5억원(연 10만 달러 이상 실적별 차등), 일반 이차보전 1.5%p, 협약보증 2%p",
+    "agency": "대전일자리경제진흥원",
+    "method": "대전비즈 온라인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117809",
+    "portal": "https://www.djbea.or.kr",
+    "contact": "042-380-3081",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "대전",
+    "local": "대전광역시",
+    "title": "중동사태 수출피해 긴급경영안정자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      3
+    ],
+    "period": "2026.03.16 공고 ~ 예산 소진",
+    "target": "대전 중소기업, 2년 수출 10만 달러 이상 및 피해 요건",
+    "support": "최대 5억원 긴급경영안정 융자; 세부 이차보전·상환 공고 참조",
+    "agency": "대전일자리경제진흥원",
+    "method": "대전비즈 온라인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119523",
+    "portal": "https://www.djbea.or.kr",
+    "contact": "042-380-3081",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "울산",
+    "local": "울산광역시",
+    "title": "통상변화 대응 중소기업 육성자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      4
+    ],
+    "period": "2026.04.07 1차 변경 공고, 소진 시까지",
+    "target": "울산 본사·사업장 소재, 관세 또는 고환율 피해 기업",
+    "support": "이차보전 1.2~3%p(우대 포함), 일부 기업은행 상품 보증료 최대 1.2% 지원",
+    "agency": "울산경제일자리진흥원",
+    "method": "기금융자관리시스템 온라인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120512",
+    "portal": "https://hext.ubpi.or.kr",
+    "contact": "052-283-7221",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "세종",
+    "local": "세종특별자치시",
+    "title": "중소기업육성자금",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1,
+      8
+    ],
+    "period": "2026.01.05 공고, 08.27 2차 변경; 소진 시까지",
+    "target": "세종 소재 중소기업, 업종·자금 요건 충족",
+    "support": "창업·경쟁력 강화·혁신형·경영안정자금 등; 수출전용 아님",
+    "agency": "세종일자리경제진흥원",
+    "method": "사전 연락 후 방문",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125856",
+    "portal": "",
+    "contact": "044-251-3214",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "강원",
+    "local": "강원특별자치도",
+    "title": "중소기업육성자금 경영안정(수출기업 우대)",
+    "kind": "수출 우대",
+    "state": "reference",
+    "months": [
+      1
+    ],
+    "period": "2026 연간계획, 소진 시까지",
+    "target": "강원 소재 중소기업 중 수출기업 우대요건 충족",
+    "support": "수출기업 최대 10억원, 이자지원율 2.5%, 최대 4년(2026 지자체 안내 기준)",
+    "agency": "강원특별자치도 및 시군",
+    "method": "시군 접수처를 연간계획에서 확인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117058",
+    "portal": "https://sokcho.go.kr/sc/fields/economy/business/gwfund",
+    "contact": "",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "충북",
+    "local": "충청북도",
+    "title": "중소기업육성자금 경영안정지원자금",
+    "kind": "수출 우대",
+    "state": "reference",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "period": "2026 월별 접수, 10.23 변경공고",
+    "target": "충북 소재 중소기업; 미국 관세피해기업 및 수출탑 수상기업 우대 증빙 요건",
+    "support": "2026 경영안정 운전자금 5억원, 2년 일시상환, 은행금리 -1.8%p; 특정 관세피해기업 추가 1%p 우대 등",
+    "agency": "충청북도기업진흥원",
+    "method": "변경된 접수 절차 및 온라인/방문 방법 공고 확인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127427",
+    "portal": "https://www.cba.ne.kr",
+    "contact": "043-230-9751 / 9729",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "충남",
+    "local": "충청남도",
+    "title": "중소기업육성자금 경영안정(우대기업)",
+    "kind": "수출 우대",
+    "state": "reference",
+    "months": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "period": "2026 분기별 접수; 4분기 10.01 시작~소진",
+    "target": "충남 소재 중소기업; 연간 100만 달러 이상 수출기업 등 별도 우대요건",
+    "support": "제조업 경영안정 등 자금별 융자·우대금리; 금액은 신청 공고 확인",
+    "agency": "충남경제진흥원",
+    "method": "자금관리시스템 온라인 신청",
+    "url": "https://www.cnfund.kr/info/view.do?menuSeq=notice&seq=59",
+    "portal": "https://www.cnfund.kr/introduce/preferential.do",
+    "contact": "041-404-1482",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "전북",
+    "local": "전북특별자치도",
+    "title": "중소기업육성자금 융자",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1,
+      9
+    ],
+    "period": "2026 연초 계획, 09.18 수정공고~소진",
+    "target": "전북 소재 중소기업, 자금별 지원요건",
+    "support": "2026 총 3,300억원 규모(경영안정·시설·창업·벤처 등); 수출전용 자금 아님",
+    "agency": "전북특별자치도경제통상진흥원",
+    "method": "중소기업종합지원시스템",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126642",
+    "portal": "https://jbok.kr",
+    "contact": "063-711-2021~2 / 2053",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "전남광주",
+    "local": "광주권",
+    "title": "수출진흥자금 융자",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      2,
+      3
+    ],
+    "period": "2026.02.23~03.13",
+    "target": "광주권 본사·사업장 중소제조업체; 전년도 직수출 또는 수출지원 참가 실적",
+    "support": "업체당 최대 3억원(2026) 융자",
+    "agency": "광주경제진흥상생일자리재단",
+    "method": "방문 또는 기금융자관리시스템",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118375",
+    "portal": "https://harus.gjep.or.kr",
+    "contact": "062-956-2639",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "전남광주",
+    "local": "광주권",
+    "title": "수출입기업 긴급경영안정자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      4,
+      9
+    ],
+    "period": "2026.04.30~12.31(자금 소진 시까지), 9월 하반기 공고",
+    "target": "수출입 기업 대상; 광주권 소재 및 대상업종·요건 확인",
+    "support": "하반기 일반경영안정 지원 한도 업체당 3억원 등으로 공고; 긴급자금 상세요건 첨부 확인",
+    "agency": "광주경제진흥상생일자리재단",
+    "method": "기금융자관리시스템",
+    "url": "https://www.gjbizinfo.or.kr/onlineView.do?onlineSn=320&pageId=www73",
+    "portal": "https://harus.gjep.or.kr",
+    "contact": "062-531-6332",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "전남광주",
+    "local": "전남권",
+    "title": "중소기업 육성자금 경영안정",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1,
+      10
+    ],
+    "period": "2026 연초 계획, 10.01 3차 변경 공고 ~ 소진",
+    "target": "전남권 중소기업, 자금별 세부 업종·요건",
+    "support": "경영안정·창업경쟁력강화·벤처 등 정책융자, 수출전용 자금 아님",
+    "agency": "전남중소기업일자리경제진흥원",
+    "method": "자금시스템 온라인",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126939",
+    "portal": "https://www.jnfund.kr",
+    "contact": "061-288-3832~4",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "경북",
+    "local": "경상북도",
+    "title": "관세대응 긴급경영안정자금·운전자금",
+    "kind": "수출 특화",
+    "state": "reference",
+    "months": [
+      1
+    ],
+    "period": "2026.01.08 공고 ~ 소진",
+    "target": "경북 사업장 소재 중소기업 중 자금별 요건, 관세피해 등",
+    "support": "운전자금·관세대응 긴급경영안정자금 이차보전, 업체별 한도 별도",
+    "agency": "경상북도경제진흥원",
+    "method": "지펀드 및 시군 담당부서",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117214",
+    "portal": "https://www.gfund.kr",
+    "contact": "054-470-8570",
+    "start": "",
+    "end": "",
+    "note": ""
+  },
+  {
+    "region": "제주",
+    "local": "제주특별자치도",
+    "title": "중소기업육성자금 경영안정·시설투자",
+    "kind": "일반기업 자금",
+    "state": "reference",
+    "months": [
+      1,
+      3,
+      8
+    ],
+    "period": "2026 연간계획, 3월·8월 변경공고~소진",
+    "target": "제주 소재 중소기업·소상공인, 일반 요건 충족",
+    "support": "경영안정·시설투자 및 청년창업 금리 지원; 수출전용 자금 아님",
+    "agency": "제주특별자치도경제통상진흥원",
+    "method": "제주시·서귀포시 지정 접수처",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125335",
+    "portal": "https://www.jba.or.kr/pages.php?p=1_3_1_1",
+    "contact": "064-805-3370 / 3380",
+    "start": "",
+    "end": "",
+    "note": ""
+  }
+]</script>
+<script>
+(()=>{
+ const $=x=>document.getElementById(x),data=JSON.parse($('fund-data').textContent),region=$('fund-region'),kind=$('fund-kind'),query=$('fund-query');
+ const now=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Seoul'}).format(new Date());
+ const stateNames={confirmed:'2027 신청일 확인',plan:'2027 통합공고 · 월별 계획',reference:'2026 참고 · 2027 미확정',unverified:'2027 안내 · 원문 재확인'};
+ let month=1,mode='month',selected='';
+ const ordered=['부산','경남','서울','경기','인천','대구','대전','울산','세종','강원','충북','충남','전북','전남광주','경북','제주','전국'];
+ const el=(tag,cls,value)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x};
+ for(const name of ordered){const o=el('option','',name==='전남광주'?'전남·광주(통합특별시)':name);o.value=name;region.append(o)}
+ const normalize=s=>String(s).toLowerCase().normalize('NFKC').replace(/\s+/g,'');
+ const date=(m,d)=>'2027-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+ const overlaps=(p,a,b)=>p.state==='confirmed'&&p.start&&p.end&&p.start<=b&&p.end>=a;
+ function filters(){const q=normalize(query.value);return data.filter(p=>(!region.value||p.region===region.value)&&(!kind.value||p.kind===kind.value)&&(!q||normalize(Object.values(p).join(' ')).includes(q)))}
+ function checkMonth(p,m){return p.months.includes(m)&&p.state!=='confirmed'}
+ function activeStatus(p){if(p.state!=='confirmed')return stateNames[p.state];return now>p.end?'2027 사업 · 접수 마감':now<p.start?'2027 접수 예정':'2027 접수 중'}
+ const order={confirmed:0,plan:1,unverified:2,reference:3};
+ function addLink(card,href,label){if(!href)return;const link=el('a','lg-btn lg-secondary',label);link.href=href;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}
+ function render(){
+  const rows=filters(),dates=rows.filter(p=>p.state==='confirmed'),last=new Date(2027,month,0).getDate(),a=date(month,1),b=date(month,last);
+  const checks=rows.filter(p=>checkMonth(p,month));
+  $('fund-count').textContent=rows.length;
+  $('fund-regions').textContent=new Set(rows.filter(p=>p.region!=='전국').map(p=>p.region)).size;
+  $('fund-confirmed').textContent=dates.length;
+  $('fund-plan').textContent=rows.filter(p=>p.state==='plan').length;
+  $('fund-heading').textContent='2027년 '+month+'월';
+  $('fund-prev').disabled=month===1;$('fund-next').disabled=month===12;
+  for(const m of ['month','all','confirmed'])$('fund-mode-'+m).setAttribute('aria-pressed',String(m===mode));
+  const cal=$('fund-calendar');cal.replaceChildren();
+  ['일','월','화','수','목','금','토'].forEach(d=>cal.append(el('div','lg-week',d)));
+  for(let i=0;i<new Date(2027,month-1,1).getDay();i++)cal.append(el('div','lg-empty'));
+  for(let d=1;d<=last;d++){
+   const key=date(month,d),n=dates.filter(p=>overlaps(p,key,key)).length,button=el('button','lg-day'+(n?' lg-filled':''));
+   button.type='button';button.disabled=!n;button.setAttribute('aria-label',month+'월 '+d+'일 확정 '+n+'건');button.setAttribute('aria-pressed',String(selected===key));button.append(el('span','',d));if(n)button.append(el('small','',n+'건'));
+   button.addEventListener('click',()=>{selected=selected===key?'':key;mode='month';render()});cal.append(button);
+  }
+  const plans=checks.filter(p=>p.state==='plan').length,refs=checks.filter(p=>p.state==='reference').length,unverified=checks.filter(p=>p.state==='unverified').length;
+  $('fund-check-month').textContent=month+'월 공고 확인: 통합공고 계획 '+plans+'건 · 전년도 사례 '+refs+'건 · 원문 재확인 '+unverified+'건 (확정 접수일 아님).';
+  const check=$('fund-check-buttons');check.replaceChildren();
+  for(let m=1;m<=12;m++){const n=rows.filter(p=>checkMonth(p,m)).length;if(!n)continue;const bt=el('button','lg-btn lg-secondary',m+'월 '+n+'건 확인');bt.type='button';bt.setAttribute('aria-pressed',String(m===month));bt.addEventListener('click',()=>{month=m;mode='month';selected='';render()});check.append(bt)}
+  let shown=mode==='all'?rows:mode==='confirmed'?rows.filter(p=>p.state==='confirmed'||p.state==='plan'):selected?dates.filter(p=>overlaps(p,selected,selected)):rows.filter(p=>overlaps(p,a,b)||checkMonth(p,month));
+  $('fund-list-title').textContent=mode==='all'?'전체 정책자금 안내':mode==='confirmed'?'2027 공고 및 통합공고 계획':selected?month+'월 '+Number(selected.slice(-2))+'일 신청 가능 공고':month+'월 신청·공고 확인';
+  $('fund-month-clear').hidden=!selected;
+  $('fund-results').textContent=shown.length+'건 · 2026 참고 정보는 2027 신청 확정이 아닙니다.';
+  const list=$('fund-list');list.replaceChildren();
+  if(!shown.length){list.append(el('p','lg-nothing','해당 조건의 등록 정보가 없습니다. 전체 사업 안내 또는 공식 공고 사이트를 확인하세요.'));return}
+  shown.sort((a,b)=>order[a.state]-order[b.state]||ordered.indexOf(a.region)-ordered.indexOf(b.region));
+  for(const p of shown){
+   const card=el('article','lg-card'),tags=el('div','lg-tags');
+   tags.append(el('span','lg-tag',p.local),el('span','lg-tag '+(p.state==='confirmed'&&now<=p.end?'lg-status-open':p.state==='plan'?'lg-status-planned':p.state==='reference'?'lg-status-closed':'lg-status-planned'),activeStatus(p)),el('span','lg-tag',p.kind));
+   card.append(tags,el('h4','',p.title));const dl=el('dl');
+   for(const [label,value] of [['일정 기준',p.period],['지원 대상',p.target],['지원 조건',p.support],['수행기관',p.agency],['신청 방법',p.method],['문의',p.contact||'공고문 참조'],['참고',p.note||(p.state==='reference'?'2026년도 자료 기준. 2027년 시행·조건·접수일 미확정.':'공고문·금융기관에서 최종 조건 확인.')]])if(value)dl.append(el('dt','',label),el('dd','',value));
+   card.append(dl);const links=el('div','lg-links');addLink(links,p.url,p.state==='reference'?'2026 공고·자료 ↗':p.state==='unverified'?'공고 요약 ↗':'공식 공고 ↗');addLink(links,p.portal,p.state==='unverified'?'원문 재확인 ↗':'신규 공고·신청처 ↗');card.append(links);list.append(card)
+  }
+ }
+ function monthChange(m){month=m;selected='';mode='month';render()}
+ $('fund-prev').addEventListener('click',()=>monthChange(month-1));$('fund-next').addEventListener('click',()=>monthChange(month+1));
+ $('fund-month-clear').addEventListener('click',()=>{selected='';render()});
+ for(const m of ['month','all','confirmed'])$('fund-mode-'+m).addEventListener('click',()=>{mode=m;selected='';render()});
+ for(const x of [region,kind])x.addEventListener('change',()=>{mode='all';selected='';render()});
+ query.addEventListener('input',()=>{mode='all';selected='';render()});
+ $('fund-reset').addEventListener('click',()=>{region.value='';kind.value='';query.value='';monthChange(1)});
+ render();
 })();
 
 </script>
