@@ -132,7 +132,7 @@ html{scroll-padding-top:155px}
 .trade-map-section{background:#f3f6f9;border-block:1px solid #dce3eb}.trade-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.trade-map-group{background:#fff;border:1px solid #dce3eb;border-radius:8px;overflow:hidden;min-width:0}.trade-map-group h3{padding:18px 20px;margin:0;background:#14304d;color:#fff;font-size:19px}.trade-map-group ul{list-style:none;margin:0;padding:0}.trade-map-group li+li{border-top:1px solid #e1e8ee}.trade-map-group a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;padding:15px 20px;color:#14304d;min-height:74px}.trade-map-group a:hover,.trade-map-group a:focus-visible{background:#edf5fc}.trade-map-group strong{font-size:17px}.trade-map-group span{grid-column:1;font-size:15px;color:#53677a;line-height:1.5}.trade-map-group b{grid-column:2;grid-row:1/3;font-size:22px;color:#315e87}.trade-map-section .intro{margin-bottom:24px}.trade-map-standalone{display:inline-block;margin-top:20px;color:#315e87;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px}@media(max-width:900px){.trade-map-grid{grid-template-columns:1fr}.trade-map-group a{padding:14px 18px}} 
 </style>
 <style>@media(min-width:901px){.tool-quick{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
-</head>
+<style>.hs-live-hint{margin:0 0 10px}.hs-example-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px}.hs-example-row span{font-size:15px;color:#53677a;font-weight:650}.hs-example-row button{font-size:16px;color:#315e87;background:white;border:1px solid #cbd9e5;border-radius:4px;padding:5px 10px;cursor:pointer}.hs-example-row button:hover{background:#e4edf6}.hs-alias-note{color:#315e87!important;font-weight:650}</style></head>
 <body>
 
 <header class="header"><div class="wrap header-inner">
@@ -156,8 +156,8 @@ html{scroll-padding-top:155px}
 <nav class="tool-quick" aria-label="수출 지원 기능"><a href="#hs-fta">HS Code · FTA 조회</a><a href="#export-diagnosis">수출 준비 무료진단</a><a href="#export-support">정부 수출지원사업</a><a href="#contact">무역 상담</a></nav>
 <article class="tool-panel" id="hs-fta"><h3>HS Code 및 FTA 조회</h3><p>품목의 HS 코드와 거래 국가를 기준으로 관세청 공식 자료에서 품목분류, 협정세율 및 원산지 기준을 확인하세요.</p>
 <div class="hs-catalog" id="hs-catalog" aria-labelledby="hs-catalog-title">
- <div class="hs-catalog-top"><div><h4 id="hs-catalog-title">전체 HS Code 품목 검색</h4><p>제품명을 입력하거나 산업·품목을 차례로 선택하세요. 한글, 영문, 숫자 코드 모두 검색할 수 있습니다.</p></div><span class="hs-catalog-count">공식 분류 17,072개<br><small>10자리 HSK 11,327개</small></span></div>
- <div class="hs-catalog-search"><label for="hs-query">품목명 또는 HS Code</label><form id="hs-catalog-form"><input id="hs-query" type="search" maxlength="120" placeholder="예: 밸브, valve, 8481" autocomplete="off"><button class="btn primary" type="submit">검색</button></form></div>
+ <div class="hs-catalog-top"><div><h4 id="hs-catalog-title">전체 HS Code 품목 검색</h4><p>상품명을 입력하면 HS Code 후보가 자동으로 나타납니다. 한글·영문·일반 상품명·숫자 코드 검색과 산업별 탐색을 지원합니다.</p></div><span class="hs-catalog-count">공식 분류 17,072개<br><small>10자리 HSK 11,327개</small></span></div>
+ <div class="hs-catalog-search"><label for="hs-query">상품명 또는 HS Code 입력</label><form id="hs-catalog-form"><input id="hs-query" type="search" maxlength="120" placeholder="예: 볼밸브, 노트북, 스테인리스볼트, 8481" autocomplete="off"><button class="btn primary" type="submit">검색</button></form><p class="note hs-live-hint">입력 즉시 검색됩니다. 일반 상품명은 공식 분류 후보에 연결하며, 재질·용도·사양에 따라 세부 코드를 확인하세요.</p><div class="hs-example-row" aria-label="검색 예시"><span>검색 예시</span><button type="button" data-hs-example="볼밸브">볼밸브</button><button type="button" data-hs-example="스테인리스볼트">스테인리스볼트</button><button type="button" data-hs-example="노트북">노트북</button><button type="button" data-hs-example="라면">라면</button><button type="button" data-hs-example="스마트폰">스마트폰</button></div></div>
  <div class="hs-catalog-filters"><label>산업 분야 (HS 류)<select id="hs-chapter" disabled><option value="">전체 산업</option></select></label><label>세부 품목 (HS 호)<select id="hs-heading" disabled><option value="">전체 품목</option></select></label><label>검색 범위<select id="hs-match-level" disabled><option value="all">전체 분류</option><option value="10">한국 HSK 10자리</option><option value="6">공식 HS 6자리 항목</option><option value="4">HS 4자리</option></select></label></div>
  <div id="hs-catalog-browser"><button type="button" class="btn secondary hs-catalog-reset" id="hs-catalog-reset">전체 품목으로 돌아가기</button><p id="hs-catalog-path"></p></div>
  <p class="hs-catalog-status" id="hs-catalog-status" role="status">관세청 품목 데이터를 불러오는 중입니다.</p>
@@ -289,6 +289,9 @@ const $=s=>document.querySelector(s);
 const box=$('#hs-catalog'),query=$('#hs-query'),chapter=$('#hs-chapter'),heading=$('#hs-heading'),level=$('#hs-match-level'),status=$('#hs-catalog-status'),results=$('#hs-results'),selectedPanel=$('#hs-selected'),pag=$('#hs-pagination');
 const PAGE=20;let rows=[],byCode=new Map(),children=new Map(),scope='',selection=null,page=0,shown=[];
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s·ㆍ\-.,()[\]{}:;_/]/g,'');
+const aliasGroups=[["볼밸브|볼 밸브|ball valve|게이트밸브|gate valve|글로브밸브|globe valve|버터플라이밸브|butterfly valve","84818010"],["체크밸브|체크 밸브|check valve|non return valve|역류방지밸브","848130"],["감압밸브|pressure reducing valve","848110"],["안전밸브|릴리프밸브|safety valve|relief valve","848140"],["솔레노이드밸브|solenoid valve|전동밸브","8481801010"],["밸브|valve","8481"],["스테인리스볼트|스텐볼트|육각볼트|hex bolt|스테인레스볼트|볼트|bolt","731815"],["너트|nut|육각너트|hex nut","731816"],["셀프태핑나사|self tapping screw","731814"],["배관피팅|파이프피팅|관이음쇠|pipe fitting|엘보|elbow|철강피팅","7307"],["스테인리스플랜지|스텐플랜지|stainless flange","730721"],["스테인리스용접관|스텐용접파이프|stainless welded pipe","730640"],["열연강판|hot rolled steel sheet","7208"],["스테인리스강판|스텐강판|stainless steel sheet","7219"],["알루미늄프로파일|aluminium profile|aluminum extrusion","7604"],["전기모터|전동모터|electric motor|모터","8501"],["인버터|inverter|정류기|rectifier","850440"],["반도체프로세서|CPU|microprocessor|마이크로프로세서","854231"],["메모리반도체|DRAM|NAND flash","854232"],["노트북|랩탑|laptop|notebook computer","847130"],["스마트폰|핸드폰|휴대폰|smartphone|mobile phone","851713"],["헤드셋|headset|earbuds|무선이어폰","851830"],["컴퓨터모니터|PC모니터|computer monitor","852852"],["USB메모리|USB flash drive|USB스틱","852351"],["리튬이온배터리|리튬이온전지|li ion battery|lithium ion battery","850760"],["냉장고|refrigerator|냉장냉동고","8418"],["에어컨|air conditioner|벽걸이에어컨|split air conditioner","841510"],["세탁기|washing machine","8450"],["믹서기|블렌더|blender|주서기|juicer","850940"],["사무용의자|office chair|의자|chair","9401"],["책상|desk|테이블|table furniture","9403"],["조명기구|등기구|lighting fixture","9405"],["LED램프|LED전구|led bulb","853952"],["승용차타이어|자동차타이어|car tire|car tyre","401110"],["트럭타이어|버스타이어|truck tire|bus tyre","401120"],["자동차부품|auto parts|car parts","8708"],["브레이크부품|브레이크패드|brake parts|brake pad","870830"],["오일필터|oil filter","842123"],["정수필터|정수기|water filter|water purifier","842121"],["액체펌프|유압펌프|liquid pump|hydraulic pump","8413"],["공기압축기|컴프레서|air compressor|compressor","8414"],["지게차|forklift|fork lift","8427"],["금속프레스|프레스기|metal press","8462"],["CNC선반|cnc lathe|금속선반|lathe","8458"],["절삭공구|cutting tool|드릴비트|drill bit","8207"],["구운커피원두|로스팅원두|roasted coffee beans","090121","090122"],["라면|인스턴트라면|instant ramen|instant noodles","1902301010"],["소스|sauce|양념소스","2103"],["탄산음료|soft drink|carbonated beverage","220210"],["과자|비스킷|biscuit|쿠키|cookie","1905"],["냉동생선|frozen fish","0303"],["생선필레|fish fillet","0304"],["생선통조림|canned fish","1604"],["비닐봉투|플라스틱봉투|plastic bag","3923"],["골판지상자|택배박스|corrugated box|cardboard box","481910"],["플라스틱식기|plastic tableware","392410"],["가방|백팩|backpack|handbag","4202"],["티셔츠|t shirt|티셔쓰","6109"],["스웨터|니트웨어|sweater|knitwear","6110"],["운동화|sneakers|sports shoes","6404"],["가죽구두|leather shoes","6403"],["화장품|cosmetics|스킨케어|skincare","3304"],["샴푸|shampoo","330510"],["폼클렌저|세안제|facial cleanser|body wash|바디워시","340130"],["의료기기|medical device","9018"],["보청기|hearing aid","9021"],["장난감|toy|완구","9503"],["스포츠용품|sports equipment","9506"],["휴지|화장지|toilet paper|tissue paper","4818"],["부직포|nonwoven fabric","5603"],["선글라스|sunglasses|안경|glasses","9004"],["도어클로저|door closer|가구철물|furniture hardware","8302"],["압력계|압력센서|pressure gauge|pressure sensor","902620"],["유량계|flow meter|flowmeter","902610"],["전기스위치|electric switch","853650"],["배전반|제어반|control panel","8537"],["볼베어링|ball bearing","848210"],["롤러베어링|roller bearing","8482"],["기어박스|gearbox|gear box","8483"],["선풍기|electric fan","841451"],["복합기|multifunction printer","844331"],["키보드|마우스|keyboard|computer mouse","847160"],["디지털카메라|digital camera","8525"]];
+const aliases=aliasGroups.flatMap(([names,...codes])=>names.split("|").map(name=>({name,key:norm(name),codes})));
+let aliasHit=new Set(),liveTimer;
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const ancestors=c=>{const arr=[];for(let i=2;i<c.length;i++){const r=byCode.get(c.slice(0,i));if(r)arr.push(r);}return arr};
 const fullName=r=>[...r.parents,r].filter(x=>x.code.length>2||r.code.length===2).map(x=>x.ko).join(' › ');
@@ -318,6 +321,7 @@ function render(){
   const li=make('li'),btn=make('button','hs-result-row');btn.type='button';
   const code=make('span','hs-result-code',r.code);code.append(make('small','',label(r)));
   const name=make('span','hs-result-name',r.ko);
+  if(aliasHit.has(r.code))name.append(make('small','hs-alias-note','일반 상품명 연결 · 분류 후보'));
   const path=fullName(r);name.append(make('small','',r.en+(path!==r.ko?' · '+path:'')));
   btn.append(code,name,make('span','hs-result-more',children.has(r.code)?'하위 품목 ›':'선택 ›'));
   btn.setAttribute('aria-label',r.code+' '+r.ko+(children.has(r.code)?' 하위 품목 보기':' 선택'));
@@ -328,6 +332,7 @@ function render(){
  $('#hs-prev').disabled=page===0;$('#hs-next').disabled=page+1>=pages;
 }
 function find(){
+ aliasHit=new Set();
  const raw=query.value.trim(),term=norm(raw),numeric=raw&&/^[0-9.\s-]+$/.test(raw),parts=raw.split(/\s+/).map(norm).filter(Boolean),wanted=level.value;
  if(!term&&wanted==='all') shown=(children.get(scope)||[]).slice();
  else {
@@ -335,10 +340,19 @@ function find(){
   if(!term) shown=candidates;
   else if(numeric) shown=candidates.filter(r=>r.code.startsWith(term));
   else{
-   const matches=[];
+   const matches=[], exactAliases=aliases.filter(a=>a.key===term), matchedAliases=exactAliases.length?exactAliases:term.length>=2?aliases.filter(a=>a.key.startsWith(term)):[];
+   const aliasPrefixes=[...new Set(matchedAliases.flatMap(a=>a.codes))];
    for(const r of candidates){
-    if(!parts.every(t=>r.search.includes(t)))continue;
+    const directMatch=parts.every(t=>r.search.includes(t));
+    const aliasPrefix=aliasPrefixes.find(c=>r.code.startsWith(c));
+    if(!directMatch&&!aliasPrefix)continue;
     let rank=0;
+    if(aliasPrefix){
+     aliasHit.add(r.code);
+     rank+=exactAliases.length?150:30;
+     if(r.code===aliasPrefix)rank+=35;
+     if(r.code.length===10)rank+=8;
+    }
     if(r.direct===term||norm(r.ko)===term||norm(r.en)===term)rank+=100;
     if(r.direct.includes(term))rank+=40+Math.max(0,20-Math.min(norm(r.ko).length,norm(r.en).length)/4);
     if(parts.every(t=>r.direct.includes(t)))rank+=20;
@@ -352,7 +366,13 @@ function find(){
  render();
 }
 function change(){scope=baseScope();page=0;clearSelect();find();}
-$('#hs-catalog-form').addEventListener('submit',e=>{e.preventDefault();if(!rows.length)return;change()});
+const liveSearch=()=>{clearTimeout(liveTimer);if(!rows.length)return;change()};
+const queueLive=()=>{clearTimeout(liveTimer);if(!rows.length)return;liveTimer=setTimeout(liveSearch,160)};
+query.addEventListener('input',e=>{if(!e.isComposing)queueLive()});
+query.addEventListener('compositionend',queueLive);
+$('#hs-catalog-form').addEventListener('submit',e=>{e.preventDefault();liveSearch()});
+document.querySelectorAll('[data-hs-example]').forEach(btn=>btn.addEventListener('click',()=>{if(!rows.length)return;chapter.value='';syncHeading();level.value='all';query.value=btn.dataset.hsExample;liveSearch();query.focus({preventScroll:true})}));
+
 chapter.addEventListener('change',()=>{query.value='';syncHeading();level.value='all';change()});
 heading.addEventListener('change',()=>{query.value='';level.value='all';change()});
 level.addEventListener('change',()=>{page=0;clearSelect();find()});
