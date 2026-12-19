@@ -440,7 +440,7 @@ html{scroll-padding-top:155px}
       <label>Implementing Agency<select id="lg-agency"><option value="">All Agencies</option><option value="부산경제진흥원">Busan Economic Promotion Agency</option><option value="경남테크노파크">Gyeongnam Technopark</option></select></label>
       <label>Search program, region or support details<input id="lg-query" type="search" placeholder="e.g. Busan, buyer, logistics, cosmetics (Korean accepted)"></label>
       <button class="lg-btn lg-secondary" id="lg-reset" type="button">Reset</button>
-    </div>
+    </div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px"><button class="lg-btn" id="lg-search-submit" type="button" style="background:#14304d;color:white;border-color:#14304d">View Search Results</button><span id="lg-search-feedback" role="status" aria-live="polite" style="font-size:14px;color:#53677a"></span></div>
     <p class="lg-small"><a class="lg-outsourcing-link" href="#local-policy-funds">2027 Regional Export Finance Calendar ↘</a><a href="#lg-agency-guide">BEPA and GNTP support programs ↘</a></p>
     <div class="lg-mode" role="group" aria-label="Calendar Display"><button type="button" id="lg-event" aria-pressed="true">2027 Programs & Events</button><button type="button" id="lg-apply" aria-pressed="false">2027 Application Periods</button></div>
     <div class="lg-calendar-wrap"><div class="lg-monthbar"><button type="button" id="lg-prev" aria-label="Previous Month">‹ Previous</button><strong id="lg-heading">January 2027</strong><label class="lg-year" hidden><select id="lg-month" aria-label="Select Month" tabindex="-1"></select></label><button type="button" id="lg-next" aria-label="Next Month">Next ›</button></div><div class="lg-calendar" id="lg-calendar" aria-label="2027 Export Support Calendar"></div><p class="lg-small" id="lg-calendar-help"><span class="lg-cal-dot"></span> Select a date to see related events or application periods.</p></div>
@@ -1176,7 +1176,7 @@ const fmt=s=>s?s.replace(/-/g,'.'):'';
 const period=(a,b)=>a?(b===a?fmt(a):fmt(a)+' ~ '+fmt(b)):(b?'공고일 ~ '+fmt(b):'미공개');
 function status(p){return p.applyEnd&&today>p.applyEnd?['접수 마감','closed']:p.applyStart&&today<p.applyStart?['접수 예정','planned']:p.applyEnd?['접수 중','open']:['원문 확인','closed'];}
 const normalize=s=>String(s).toLowerCase().replace(/\s+/g,'');
-function filtered(){const q=normalize(query.value);return data.filter(p=>(!region.value||p.region===region.value)&&(!sector.value||p.sector===sector.value)&&(!agency.value||p.agency.includes(agency.value))&&(!q||normalize([p.region,p.local,p.title,p.sector,p.target,p.support,p.agency].join(' ')).includes(q)));}
+function filtered(){const tokens=query.value.normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).map(normalize).filter(Boolean);const aliases={'부산':'busan','서울':'seoul','대구':'daegu','인천':'incheon','대전':'daejeon','울산':'ulsan','세종':'sejong','경기':'gyeonggi','강원':'gangwon','충북':'north chungcheong','충남':'south chungcheong','전북':'north jeolla','전남광주':'south jeolla gwangju','경북':'north gyeongsang','경남':'south gyeongsang','제주':'jeju','ICT·첨단기술':'ict advanced technology','바이오·헬스':'bio health','뷰티·화장품':'beauty cosmetics','식품·농수산':'food agriculture fisheries seafood','소비재·수입상담':'consumer goods import meetings','기계·소재·산업':'machinery materials industry','부산경제진흥원':'bepa busan economic promotion agency','경남테크노파크':'gntp gyeongnam technopark','바이어':'buyer','상담회':'meeting','박람회':'trade fair exhibition','전시':'exhibition','수출':'export','물류':'logistics','화장품':'cosmetics','식품':'food'};return data.filter(p=>{const fields=[p.region,p.local,p.title,p.sector,p.target,p.support,p.agency,p.method,p.note,p.contact].filter(Boolean).join(' '),extra=Object.entries(aliases).filter(([key])=>fields.includes(key)).map(([,value])=>value).join(' '),hay=normalize((fields+' '+extra).normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,''));return (!region.value||p.region===region.value)&&(!sector.value||p.sector===sector.value)&&(!agency.value||p.agency.includes(agency.value))&&tokens.every(t=>hay.includes(t));});}
 function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
 function interval(p){return mode==='event'?[p.start,p.end]:[p.applyStart,p.applyEnd];}
 function overlaps(p,a,b){let [s,e]=interval(p);return !!s&&!!e&&s<=b&&e>=a;}
@@ -1185,7 +1185,7 @@ for(let m=1;m<=12;m++){let o=el('option','',m+'월');o.value=m;month.append(o);}
 month.value=1;
 function render(){
  let entries=filtered(),m=Number(month.value),last=new Date(2027,m,0).getDate(),start=date(m,1),end=date(m,last);
- $('lg-total').textContent=entries.length;$('lg-regions').textContent=new Set(entries.map(p=>p.region)).size;
+ $('lg-search-feedback').textContent=entries.length+' matching programs · Filters are combined.'+(entries.length?' Select View Search Results to jump to the list.':' Try clearing filters or using fewer keywords. Only registered notices are searchable.');$('lg-total').textContent=entries.length;$('lg-regions').textContent=new Set(entries.map(p=>p.region)).size;
  $('lg-active').textContent=entries.filter(p=>status(p)[1]==='open').length;$('lg-upcoming').textContent=entries.filter(p=>status(p)[1]==='planned').length;
  $('lg-event').setAttribute('aria-pressed',String(mode==='event'));$('lg-apply').setAttribute('aria-pressed',String(mode==='apply'));
  $('lg-heading').textContent='2027년 '+m+'월';$('lg-prev').disabled=m===1;$('lg-next').disabled=m===12;
@@ -1217,7 +1217,7 @@ function render(){
 }
 function changeMonth(){selected='';listmode.value='month';render();}
 region.addEventListener('change',()=>{selected='';listmode.value='all';render();});sector.addEventListener('change',()=>{selected='';listmode.value='all';render();});agency.addEventListener('change',()=>{selected='';listmode.value='all';render();});query.addEventListener('input',()=>{selected='';listmode.value='all';render();});
-month.addEventListener('change',changeMonth);listmode.addEventListener('change',render);
+function showSearchResults(){selected='';listmode.value='all';render();$('lg-list-title').scrollIntoView({behavior:'smooth',block:'start'});} $('lg-search-submit').addEventListener('click',showSearchResults);query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();showSearchResults();}});month.addEventListener('change',changeMonth);listmode.addEventListener('change',render);
 $('lg-prev').addEventListener('click',()=>{month.value=Number(month.value)-1;changeMonth();});
 $('lg-next').addEventListener('click',()=>{month.value=Number(month.value)+1;changeMonth();});
 $('lg-event').addEventListener('click',()=>{mode='event';changeMonth();});
