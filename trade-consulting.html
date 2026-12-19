@@ -249,6 +249,10 @@ html{scroll-padding-top:155px}
 @media(max-width:760px){.dows-map-search{padding:17px}.dows-map-form input[type="search"]{font-size:16px;padding-inline:10px}.dows-map-form button{font-size:16px;padding-inline:16px}.dows-map-all .trade-map-grid{grid-template-columns:1fr}.dows-map-results a{padding:12px}}
 </style>
 <style id="dows-nav-map-search-style">
+.dows-footer-map-bar{background:#14304d;color:white;padding:12px 0;border-top:1px solid #dce3eb}
+.dows-footer-map-bar .dows-site-search-right{width:min(100%,400px);min-width:0;margin:auto;padding:0}
+.dows-footer-map-bar .dows-search-panel{top:auto;bottom:calc(100% + 8px);left:0;right:auto;width:100%;max-width:100%}
+
 @media(min-width:761px){
 .dows-nav .dows-site-search{flex:0 1 330px;min-width:180px}
 .dows-nav .dows-site-search-right{flex:0 1 270px;min-width:155px}
@@ -411,17 +415,7 @@ html{scroll-padding-top:155px}
 <ul class="dows-search-results" id="dows-search-results" aria-label="사이트 검색 결과"></ul>
 <a class="dows-search-all" href="#trade-sitemap">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
 </div>
-</div><a href="#packages">업무 의뢰</a><a href="#process">진행 절차</a><a href="#trade-news">무역뉴스</a><a href="#exchange-rate">환율 조회</a><div class="dows-site-search dows-site-search-right" id="sitemap-nav-search">
-<form class="dows-search-form" role="search" aria-label="상단 사이트맵 기능 검색">
-<input id="dows-nav-map-input" type="search" placeholder="사이트맵 검색" aria-label="상단 사이트맵 검색어" autocomplete="off" aria-controls="dows-nav-map-panel" enterkeyhint="search">
-<button class="dows-search-submit" type="submit" aria-controls="dows-nav-map-panel">검색</button>
-</form>
-<div class="dows-search-panel" id="dows-nav-map-panel" hidden>
-<div class="dows-search-status" id="dows-nav-map-status" role="status" aria-live="polite"></div>
-<ul class="dows-search-results" id="dows-nav-map-results" aria-label="상단 사이트맵 검색 결과"></ul>
-<a class="dows-search-all" href="#trade-sitemap">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
-</div>
-</div></nav></div></header>
+</div><a href="#packages">업무 의뢰</a><a href="#process">진행 절차</a><a href="#trade-news">무역뉴스</a><a href="#exchange-rate">환율 조회</a></nav></div></header>
 <main id="top">
 <section class="hero"><img class="hero-image" src="dows-trade-hero-overlay.png" alt="밝은 회의실에서 노트북으로 해외 바이어와 상담하는 무역 전문가 (AI 연출 이미지)"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">GLOBAL TRADE CONSULTING</p><h1>중소기업의<br class="hero-desktop-break"> 해외시장 진출,<em>무역 실무부터 함께합니다.</em></h1><p class="hero-lead">27년 무역 실무 경험과 B2B 기업 콘텐츠 제작 역량을 결합하여 해외 바이어 발굴, 해외영업, 수출입 관리 및 영문 홍보를 지원합니다.</p><p class="hero-photo-caption">AI 연출 이미지</p></div></div></section>
 <nav class="trade-action-band" aria-label="무역컨설팅 바로가기"><div class="wrap trade-action-inner"><div class="actions"><a class="btn primary" href="#contact">무역컨설팅 상담 신청</a><a class="btn secondary" href="#services">지원 분야 살펴보기</a></div><div class="trade-quick-links"><a href="#packages">업무 의뢰</a><a href="#process">진행 절차</a></div></div></nav>
@@ -689,6 +683,17 @@ html{scroll-padding-top:155px}
 <a class="trade-map-standalone" href="sitemap.html">사이트맵 별도 페이지에서 검색하기</a>
 </div></section>
 </main><footer class="footer"><div class="wrap"><div><strong>DOWS 다우스기업컨텐츠연구소</strong><br><small>글로벌 무역컨설팅 · 해외영업 및 수출입 실무 지원</small></div><small>부산 기반 전국 기업 지원<br>bychance@naver.com<br><a href="#trade-sitemap" style="text-decoration:underline;text-underline-offset:3px">무역컨설팅 사이트맵</a></small></div></footer>
+<div class="dows-footer-map-bar"><div class="wrap"><div class="dows-site-search dows-site-search-right" id="sitemap-nav-search">
+<form class="dows-search-form" role="search" aria-label="하단 사이트맵 기능 검색">
+<input id="dows-nav-map-input" type="search" placeholder="사이트맵 검색" aria-label="하단 사이트맵 검색어" autocomplete="off" aria-controls="dows-nav-map-panel" enterkeyhint="search">
+<button class="dows-search-submit" type="submit" aria-controls="dows-nav-map-panel">검색</button>
+</form>
+<div class="dows-search-panel" id="dows-nav-map-panel" hidden>
+<div class="dows-search-status" id="dows-nav-map-status" role="status" aria-live="polite"></div>
+<ul class="dows-search-results" id="dows-nav-map-results" aria-label="하단 사이트맵 검색 결과"></ul>
+<a class="dows-search-all" href="#trade-sitemap">전체 기능 보기 · 사이트맵 <span aria-hidden="true">›</span></a>
+</div>
+</div></div></div>
 <script>
 const service=document.querySelector('#service');
 document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{service.value=button.dataset.service;document.querySelector('#contact').scrollIntoView({behavior:'smooth'});service.focus({preventScroll:true});}));
@@ -807,6 +812,7 @@ function bindNavSearch(root,isSitemap=false){
  return {root,panel,hide,focusInput,isComposing:()=>composing};
 }
 navSearches=[bindNavSearch(document.getElementById('site-search')),bindNavSearch(document.getElementById('sitemap-nav-search'),true)];
+document.getElementById('sitemap-nav-search').addEventListener('click',e=>{if(e.target.closest('a'))navSearches.forEach(other=>other.hide())});
 toggle.addEventListener('click',()=>{if(nav.classList.contains('open')){navSearches.forEach(e=>e.hide());closeNav()}else{nav.classList.add('open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','메뉴 닫기');toggle.textContent='×'}});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){navSearches.forEach(e=>e.hide());closeNav()}});
 document.addEventListener('click',e=>navSearches.forEach(other=>{if(!other.root.contains(e.target))other.hide()}));
