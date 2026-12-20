@@ -2388,4 +2388,30 @@ render();
  section.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;if(button.matches('#fund-calendar button,#fund-check-buttons button,#fund-mode-month,#fund-mode-all,#fund-mode-confirmed,#fund-seafood-toggle,#fund-month-clear'))show(true);},true);
 })();
 </script>
+<!-- Country product statistics: reveal only on explicit lookup. -->
+<script id="dows-country-product-search-on-demand">
+(()=>{
+ const root=document.getElementById('cm-products'),country=document.getElementById('cm-country'),region=document.getElementById('cm-region');
+ if(!root||!country)return;
+ const style=document.createElement('style');style.textContent=`
+ #cm-products:not(.dows-product-visible)>:not(h4):not(.cm-product-desc):not(.dows-product-search){display:none!important}
+ #cm-products .dows-product-search{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f5f8fb;border:1px solid #dce3eb;border-radius:7px;padding:12px 14px;margin:10px 0 14px}
+ #cm-products .dows-product-country{flex:1;min-width:150px;color:#14304d;font-weight:700;font-size:15px}
+ #cm-products .dows-product-search .btn{min-height:42px;padding:8px 16px;font-size:15px}
+ #cm-products .dows-product-search [hidden]{display:none!important}
+ @media(max-width:650px){#cm-products .dows-product-country{flex-basis:100%}#cm-products .dows-product-search .btn{flex:1}}
+ `;document.head.append(style);
+ const bar=document.createElement('div');bar.className='dows-product-search';
+ const selected=document.createElement('span');selected.className='dows-product-country';
+ const search=document.createElement('button');search.className='btn primary';search.type='button';search.textContent='품목 검색';search.id='cm-product-search-submit';search.setAttribute('aria-controls','cm-products');
+ const close=document.createElement('button');close.className='btn secondary';close.type='button';close.textContent='결과 숨기기';
+ bar.append(selected,search,close);root.querySelector('.cm-product-desc').after(bar);
+ function toggle(open){selected.textContent='선택 국가: '+(country.selectedOptions[0]?.textContent||'-');root.classList.toggle('dows-product-visible',open);search.setAttribute('aria-expanded',String(open));close.hidden=!open;}
+ search.addEventListener('click',()=>toggle(true));close.addEventListener('click',()=>toggle(false));
+ country.addEventListener('change',()=>toggle(false));region?.addEventListener('change',()=>toggle(false));
+ document.querySelector('.country-quick')?.addEventListener('click',e=>{if(e.target.closest('button[data-country-code]'))toggle(false);});
+ function explicitLink(){return ['#cm-products','#cm-hk-advice'].includes(location.hash);}
+ window.addEventListener('hashchange',()=>{if(explicitLink())toggle(true);});toggle(explicitLink());
+})();
+</script>
 </body></html>
