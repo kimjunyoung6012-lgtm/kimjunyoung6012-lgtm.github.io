@@ -2255,4 +2255,38 @@ render();
  window.addEventListener('pageshow',()=>{if(dayHidden()||sessionHidden())popup.hidden=true});
 })();
 </script>
+<!-- DOWS GA4 analytics: opt-in, no free-text collection -->
+<script id="dows-ga4-analytics">
+(()=>{'use strict';
+ const ID='G-NMBBR3HXH3', KEY='dows_ga4_consent_v1';
+ let choice=''; try{choice=localStorage.getItem(KEY)||''}catch(e){}
+ let started=false, allowed=false;
+ const cleanURL=location.origin+location.pathname;
+ const areas={'dows-search-input':'site_navigation','dows-nav-map-input':'sitemap','hs-query':'hs_code','lg-query':'export_support','fund-query':'policy_fund','library-term-q':'trade_glossary'};
+ function start(){if(started)return;started=true;allowed=true;window['ga-disable-'+ID]=false;
+ window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ window.gtag('js',new Date());
+ window.gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL,page_referrer:document.referrer?new URL(document.referrer).origin:''});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(tag);}
+ function event(name,params={}){if(allowed&&typeof window.gtag==='function')window.gtag('event',name,{...params,page_location:cleanURL});}
+ function save(v){choice=v;try{localStorage.setItem(KEY,v)}catch(e){}if(v==='yes'){if(!started)start();else{window['ga-disable-'+ID]=false;allowed=true;window.gtag('consent','update',{analytics_storage:'granted'});}}else{allowed=false;window['ga-disable-'+ID]=true;if(started)window.gtag('consent','update',{analytics_storage:'denied'});}}
+ if(choice==='yes')start();
+ const seen=new Map(),timers=new Map();
+ function search(input){const area=areas[input?.id];if(!area||!input.value.trim())return;const now=Date.now(),last=seen.get(area);if(last&&now-last<1500)return;seen.set(area,now);event('search_'+area);}
+ document.addEventListener('input',e=>{const x=e.target;if(!areas[x.id])return;clearTimeout(timers.get(x.id));timers.set(x.id,setTimeout(()=>search(x),1100));},true);
+ document.addEventListener('submit',e=>{const x=e.target.querySelector('input[type=search]');if(x){clearTimeout(timers.get(x.id));search(x);}else if(e.target.id==='hs-guide')event('search_fta');},true);
+ document.addEventListener('change',e=>{const x=e.target;if(x.id==='cm-country'&&x.value){event('trade_market_country',{market_country:x.options[x.selectedIndex]?.textContent.trim().slice(0,60)});}else if(x.tagName==='SELECT'&&/^(hs-chapter|lg-region|lg-sector|lg-agency|fund-region|fund-kind|expo-type|expo-scope|expo-region|expo-industry)$/.test(x.id)){event('trade_filter_use',{filter_name:x.id});}},true);
+ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.id==='lg-search-submit')search(document.getElementById('lg-query'));if(b.id==='fx-refresh')event('trade_exchange_refresh');if(b.id==='hs-show-all')event('search_hs_catalog');if(b.matches('.hs-example-row button'))event('search_hs_example');if(b.matches('.country-quick button'))event('trade_country_quick');if(b.matches('.cm-item,.cm-rec-list button'))event('trade_market_product');if(b.matches('a[href="#contact"],.service button,.package button'))event('trade_inquiry_click');},true);
+ const footer=document.querySelector('footer,.footer')||document.body;
+ const box=document.createElement('div');box.id='dows-analytics-choice';box.style.cssText='padding:12px 16px;background:#f3f6f9;color:#14304d;font:14px/1.5 inherit;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-top:1px solid #dce3eb';
+ const info=document.createElement('span');info.textContent='방문 통계(선택): Google Analytics 쿠키로 조회·이용 횟수를 측정합니다. 검색어 원문 및 상담 입력 내용은 전송하지 않습니다.';
+ const link=document.createElement('a');link.href='https://policies.google.com/technologies/partner-sites?hl=ko';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Google 데이터 처리 안내';link.style.textDecoration='underline';
+ function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #315e87;border-radius:5px;padding:5px 11px;color:#14304d;background:white;cursor:pointer';b.addEventListener('click',action);return b;}
+ const status=document.createElement('span');const render=()=>{status.textContent=choice==='yes'?'통계 허용됨':choice==='no'?'통계 거부됨':'선택해 주세요';};
+ const yes=button('허용',()=>{save('yes');render();box.style.position='static';});const no=button('거부 / 철회',()=>{save('no');render();box.style.position='static';});
+ box.append(info,link,yes,no,status);footer.append(box);render();
+ if(!choice){box.style.position='fixed';box.style.bottom='0';box.style.left='0';box.style.right='0';box.style.zIndex='1000';box.setAttribute('aria-label','방문 통계 쿠키 선택');}
+})();
+</script>
 </body></html>
