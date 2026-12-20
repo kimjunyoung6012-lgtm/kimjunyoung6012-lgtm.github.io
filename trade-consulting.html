@@ -2358,4 +2358,34 @@ render();
  enhance('lg-list');enhance('fund-list');
 })();
 </script>
+<!-- Show policy fund results only after an explicit lookup. -->
+<script id="dows-fund-search-on-demand">
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const section=byId('local-policy-funds'),list=byId('fund-list'),query=byId('fund-query'),reset=byId('fund-reset');
+ if(!section||!list||!query||!reset)return;
+ const results=list.parentElement,filters=reset.parentElement;
+ results.id='fund-search-results-panel';
+ const style=document.createElement('style');style.textContent=`
+ #fund-search-results-panel[hidden]{display:none!important}
+ #fund-search-results-panel{scroll-margin-top:155px}
+ #local-policy-funds .fund-search-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+ #local-policy-funds .fund-search-actions .lg-btn{min-width:70px;white-space:nowrap}
+ #local-policy-funds .fund-search-hint{color:#53677a;font-size:13px;margin:6px 0 12px}
+ #local-policy-funds .fund-search-hint[hidden]{display:none!important}
+ @media(max-width:760px){#local-policy-funds .fund-search-actions{grid-column:1/-1}#local-policy-funds .fund-search-actions .lg-btn{flex:1;min-height:44px}}
+ `;document.head.append(style);
+ const actions=document.createElement('div');actions.className='fund-search-actions';
+ const search=document.createElement('button');search.type='button';search.id='fund-search-submit';search.className='lg-btn';search.textContent='검색';search.setAttribute('aria-controls',results.id);reset.before(actions);actions.append(search,reset);
+ const hint=document.createElement('p');hint.className='fund-search-hint';hint.textContent='지역·자금 종류·검색어를 선택한 뒤 검색하거나 달력의 날짜를 클릭하면 사업 목록이 표시됩니다.';filters.after(hint);
+ function show(visible,scroll=false){results.hidden=!visible;hint.hidden=visible;search.setAttribute('aria-expanded',String(visible));if(visible&&scroll)results.scrollIntoView({behavior:'smooth',block:'start'});}
+ show(false);
+ search.addEventListener('click',()=>show(true,true));
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();show(true,true);}});
+ query.addEventListener('input',()=>show(false));
+ for(const id of ['fund-region','fund-kind'])byId(id)?.addEventListener('change',()=>show(false));
+ reset.addEventListener('click',()=>show(false));
+ section.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;if(button.matches('#fund-calendar button,#fund-check-buttons button,#fund-mode-month,#fund-mode-all,#fund-mode-confirmed,#fund-seafood-toggle,#fund-month-clear'))show(true);},true);
+})();
+</script>
 </body></html>
