@@ -2289,4 +2289,73 @@ render();
  if(!choice){box.style.position='fixed';box.style.bottom='0';box.style.left='0';box.style.right='0';box.style.zIndex='1000';box.setAttribute('aria-label','방문 통계 쿠키 선택');}
 })();
 </script>
+<!-- DOWS compact export support and policy fund calendars -->
+<script id="dows-compact-support-calendars">
+(()=>{
+ const root=document.getElementById('local-export-calendar');if(!root)return;
+ const style=document.createElement('style');style.textContent=`
+ #local-export-calendar .lg-summary{gap:8px;margin-bottom:12px}
+ #local-export-calendar .lg-summary>div{padding:8px 10px;gap:2px;border:1px solid #e1e9ef;background:#f4f7fa;border-radius:8px}
+ #local-export-calendar .lg-summary strong{font-size:23px}
+ #local-export-calendar .lg-summary span{font-size:12px;line-height:1.4}
+ #local-export-calendar .lg-notice{margin:10px 0 14px;padding:10px 12px}
+ #local-export-calendar .lg-filters,#local-policy-funds .fund-filters{gap:8px;margin:12px 0;align-items:end}
+ #local-export-calendar .lg-calendar-wrap{max-width:none;margin:0 0 20px}
+ #local-policy-funds .fund-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+ #local-policy-funds .fund-layout>div{min-width:0;max-height:none;overflow:visible}
+ #local-export-calendar #lg-list,#local-policy-funds #fund-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;max-height:none;overflow:visible;margin:10px 0}
+ #local-export-calendar #lg-list .lg-card,#local-policy-funds #fund-list .lg-card{padding:0;border-color:#d7e2ec;border-radius:8px;background:#fff;overflow:hidden}
+ #local-export-calendar .dows-compact-detail{margin:0}
+ #local-export-calendar .dows-compact-summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:4px 14px;align-items:center;cursor:pointer;list-style:none;padding:13px 16px;color:#14304d;min-height:64px}
+ #local-export-calendar .dows-compact-summary::-webkit-details-marker{display:none}
+ #local-export-calendar .dows-compact-summary::after{content:'';width:9px;height:9px;border-right:2px solid #315e87;border-bottom:2px solid #315e87;transform:rotate(45deg);grid-column:2;grid-row:1/4;justify-self:center}
+ #local-export-calendar .dows-compact-detail[open] .dows-compact-summary::after{transform:rotate(225deg)}
+ #local-export-calendar .dows-compact-summary:hover,#local-export-calendar .dows-compact-summary:focus-visible{background:#eef4f9;outline:2px solid #7498b7;outline-offset:-2px}
+ #local-export-calendar .dows-compact-summary .lg-tags{grid-column:1}
+ #local-export-calendar .dows-compact-title{font-weight:750;font-size:16px;line-height:1.45;grid-column:1;overflow-wrap:anywhere}
+ #local-export-calendar .dows-compact-date{font-size:13px;color:#53677a;grid-column:1;line-height:1.4}
+ #local-export-calendar .dows-compact-body{border-top:1px solid #e0e8ef;padding:16px;background:#f8fafc}
+ #local-export-calendar .dows-compact-pagination{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 24px}
+ #local-export-calendar .dows-compact-pagination button{min-width:40px;min-height:40px;border:1px solid #cad9e4;border-radius:6px;color:#14304d;background:white;font-weight:700;padding:6px 10px}
+ #local-export-calendar .dows-compact-pagination button[aria-current=page]{background:#14304d;color:white;border-color:#14304d}
+ #local-export-calendar .dows-compact-pagination button:disabled{opacity:.4;cursor:default}
+ #local-export-calendar .dows-compact-pagination[hidden],#local-export-calendar .lg-card[hidden]{display:none!important}
+ #local-export-calendar .dows-compact-pageinfo{font-size:13px;color:#53677a;text-align:center;margin:8px 0 0}
+ #local-export-calendar .dows-compact-pageinfo[hidden]{display:none}
+ #local-export-calendar #lg-calendar .lg-day,#local-export-calendar #fund-calendar .lg-day{min-height:54px}
+ #local-policy-funds #fund-check-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #local-export-calendar .lg-listbar{flex-wrap:wrap}
+ @media(max-width:760px){#local-export-calendar .lg-summary>div{padding:8px 6px}#local-export-calendar .lg-summary strong{font-size:21px}#local-export-calendar .dows-compact-summary{padding:12px;gap:4px 9px}#local-export-calendar .dows-compact-title{font-size:15px}#local-export-calendar .dows-compact-body{padding:12px}#local-policy-funds #fund-check-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}#local-export-calendar #lg-calendar .lg-day,#local-export-calendar #fund-calendar .lg-day{min-height:42px;padding:3px 1px}#local-export-calendar .lg-listbar select{max-width:100%}}
+ `;document.head.append(style);
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+ function enhance(id){
+  const list=document.getElementById(id);if(!list)return;
+  const info=make('p','dows-compact-pageinfo');info.setAttribute('aria-live','polite');
+  const nav=make('nav','dows-compact-pagination');nav.setAttribute('aria-label',id==='lg-list'?'수출지원사업 페이지':'정책자금 사업 페이지');list.after(info,nav);
+  let cards=[],page=1;const size=10;
+  function display(){
+   const last=Math.max(1,Math.ceil(cards.length/size));page=Math.min(page,last);
+   cards.forEach((card,i)=>{card.hidden=i<(page-1)*size||i>=page*size;if(card.hidden){const details=card.querySelector('details');if(details)details.open=false;}});
+   nav.replaceChildren();nav.hidden=last===1;info.hidden=!cards.length;
+   info.textContent=cards.length?'전체 '+cards.length+'건 중 '+((page-1)*size+1)+'–'+Math.min(page*size,cards.length)+'건 · 제목을 클릭하면 상세정보를 볼 수 있습니다.':'';
+   function btn(label,p,disabled,current){const b=make('button','',label);b.type='button';b.disabled=disabled;if(current)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{page=p;display();list.scrollIntoView({block:'start',behavior:'smooth'});nav.querySelector('[aria-current=page]')?.focus({preventScroll:true});});nav.append(b);}
+   if(last>1){btn('‹ 이전',page-1,page===1,false);for(let i=1;i<=last;i++)btn(String(i),i,false,i===page);btn('다음 ›',page+1,page===last,false);}
+  }
+  function refresh(){
+   cards=Array.from(list.children).filter(el=>el.classList.contains('lg-card'));page=1;
+   cards.forEach(card=>{
+    if(card.querySelector('.dows-compact-detail'))return;
+    const title=card.querySelector('h4'),tags=card.querySelector('.lg-tags');if(!title||!tags)return;
+    const details=make('details','dows-compact-detail'),summary=make('summary','dows-compact-summary'),body=make('div','dows-compact-body');
+    const tagRow=make('span','lg-tags');tagRow.append(...tags.childNodes);tags.remove();
+    const heading=make('span','dows-compact-title',title.textContent);title.remove();summary.append(tagRow,heading);
+    const period=Array.from(card.querySelectorAll('dt')).find(x=>['사업·행사','일정 기준'].includes(x.textContent));if(period?.nextElementSibling)summary.append(make('span','dows-compact-date',period.nextElementSibling.textContent));
+    body.append(...card.childNodes);details.append(summary,body);card.append(details);
+   });display();
+  }
+  refresh();new MutationObserver(refresh).observe(list,{childList:true});
+ }
+ enhance('lg-list');enhance('fund-list');
+})();
+</script>
 </body></html>
