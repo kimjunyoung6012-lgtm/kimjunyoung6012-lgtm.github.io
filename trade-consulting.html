@@ -2414,4 +2414,55 @@ render();
  window.addEventListener('hashchange',()=>{if(explicitLink())toggle(true);});toggle(explicitLink());
 })();
 </script>
+<!-- Separate SME export tools and reveal local event results on demand. -->
+<style>
+#sme-export-items{margin-top:24px;scroll-margin-top:145px}
+#sme-export-items .sme-search-row{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:14px 0}
+#sme-export-items .sme-search-row label{flex:1;min-width:190px;font-weight:700;color:#14304d}
+#sme-export-items .sme-search-row select{display:block;width:100%;margin-top:5px;min-height:44px;border:1px solid #bacbd9;border-radius:5px;background:white;padding:8px;font:inherit}
+#sme-export-items .sme-search-row .btn{min-height:44px}
+#sme-export-results[hidden],#lg-search-results-panel[hidden],#lg-search-hint[hidden],#sme-export-items button[hidden]{display:none!important}
+#lg-search-results-panel{scroll-margin-top:145px}
+#lg-search-hint{font-size:14px;color:#53677a;margin:10px 0}
+@media(max-width:600px){#sme-export-items .sme-search-row label{flex-basis:100%}#sme-export-items .sme-search-row .btn{flex:1}}
+</style>
+<script id="dows-sme-export-submenu">
+(()=>{
+ const byId=id=>document.getElementById(id),old=byId('cm-products'),country=byId('cm-country'),region=byId('cm-region'),expo=byId('expo-calendar');
+ const industry=old?.querySelector('.cm-industry'),items=byId('cm-item-list'),status=byId('cm-item-status');
+ if(!old||!country||!expo||!industry||!items||!status)return;
+ const section=document.createElement('section');section.id='sme-export-items';section.className='country-market-panel';section.setAttribute('aria-labelledby','sme-export-title');
+ section.innerHTML='<h3 id="sme-export-title" style="margin:0 0 6px;color:#14304d">중소기업 수출 검토 아이템</h3><p class="cm-product-desc">대상 국가와 산업 분야에 맞는 수출 검토 품목을 확인하세요.</p><div class="sme-search-row"><label for="sme-country">대상 국가·지역<select id="sme-country"></select></label><button class="btn primary" type="button" id="sme-search-submit" aria-controls="sme-export-results" aria-expanded="false">품목 검색</button><button class="btn secondary" type="button" id="sme-hide" hidden>결과 숨기기</button></div><div id="sme-export-results" hidden></div>';
+ expo.before(section);
+ const select=byId('sme-country'),results=byId('sme-export-results'),search=byId('sme-search-submit'),close=byId('sme-hide');
+ select.append(...[...country.options].map(o=>o.cloneNode(true)));select.value=country.value;
+ const notice=old.querySelector('.cm-product-notice');
+ industry.querySelector('h5').textContent='검색 결과';results.append(industry,items,status);if(notice)results.append(notice.cloneNode(true));
+ function toggle(open){results.hidden=!open;close.hidden=!open;search.setAttribute('aria-expanded',String(open));}
+ function sync(){select.value=country.value;toggle(false);}
+ select.addEventListener('change',()=>toggle(false));
+ country.addEventListener('change',sync);region?.addEventListener('change',sync);
+ document.querySelector('.country-quick')?.addEventListener('click',e=>{if(e.target.closest('[data-country-code]'))sync();});
+ search.addEventListener('click',()=>{const chosen=select.value;if(![...country.options].some(o=>o.value===chosen)&&region){region.value='all';region.dispatchEvent(new Event('change',{bubbles:true}));}if(country.value!==chosen){country.value=chosen;country.dispatchEvent(new Event('change',{bubbles:true}));}select.value=country.value;toggle(true);});
+ close.addEventListener('click',()=>toggle(false));
+ const card=byId('market-research'),link=document.createElement('a');link.href='#sme-export-items';link.textContent='중소기업 수출 검토 아이템 ↗';link.className='btn secondary';link.style.cssText='display:inline-flex;margin:0 0 9px';card?.querySelector('button[data-service]')?.before(link);
+ const cross=document.createElement('p');cross.className='cm-product-desc';const crossLink=document.createElement('a');crossLink.href='#sme-export-items';crossLink.textContent='중소기업 수출 검토 아이템 별도 검색 ↗';cross.append(crossLink);old.after(cross);
+})();
+</script>
+<script id="dows-local-export-on-demand">
+(()=>{
+ const byId=id=>document.getElementById(id),list=byId('lg-list'),search=byId('lg-search-submit'),query=byId('lg-query'),root=byId('local-export-calendar');
+ if(!list||!search||!root)return;
+ const bar=byId('lg-list-title')?.parentElement,meta=byId('lg-results'),info=list.nextElementSibling,pages=info?.nextElementSibling;
+ if(!bar||!meta)return;
+ const wrap=document.createElement('div');wrap.id='lg-search-results-panel';bar.before(wrap);wrap.append(bar,meta,list);if(info?.classList.contains('dows-compact-pageinfo'))wrap.append(info);if(pages?.classList.contains('dows-compact-pagination'))wrap.append(pages);
+ const hint=document.createElement('p');hint.id='lg-search-hint';hint.textContent='지역·분야·기관·검색어를 선택한 후 검색하거나 달력 날짜를 선택하면 세부내역이 표시됩니다.';wrap.before(hint);search.setAttribute('aria-controls',wrap.id);
+ function toggle(open,scroll=false){wrap.hidden=!open;hint.hidden=open;search.setAttribute('aria-expanded',String(open));if(open&&scroll)wrap.scrollIntoView({behavior:'smooth',block:'start'});}
+ toggle(false);
+ search.addEventListener('click',()=>toggle(true,true));query?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();toggle(true,true);}});query?.addEventListener('input',()=>toggle(false));
+ for(const id of ['lg-region','lg-sector','lg-agency','lg-month'])byId(id)?.addEventListener('change',()=>toggle(false));
+ byId('lg-reset')?.addEventListener('click',()=>toggle(false));
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.matches('.lg-day.lg-filled'))toggle(true);else if(b.matches('#lg-prev,#lg-next,#lg-event,#lg-apply'))toggle(false);});
+})();
+</script>
 </body></html>
