@@ -2465,4 +2465,60 @@ render();
  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.matches('.lg-day.lg-filled'))toggle(true);else if(b.matches('#lg-prev,#lg-next,#lg-event,#lg-apply'))toggle(false);});
 })();
 </script>
+<!-- Search-first information layout -->
+<style id="dows-search-first-style">
+.dows-quiet-hidden{display:none!important}
+#dows-trade-popup{display:none!important}
+#trade-search-hub{background:#f3f6fa;border-block:1px solid #dce3eb;padding:48px 0 42px;text-align:center;position:relative;z-index:12}
+#trade-search-hub .wrap{max-width:820px}
+#trade-search-hub h2{font-size:clamp(25px,3vw,38px);letter-spacing:-1.2px;color:#102741;margin:0 0 8px}
+#trade-search-hub p{margin:0 0 20px;color:#53677a;font-size:16px}
+#trade-search-hub #site-search{width:100%;padding:0;min-width:0;margin:auto;text-align:left}
+#trade-search-hub .dows-search-form{border-radius:9px;border:1px solid #b4c3d2;min-height:58px;box-shadow:0 4px 15px #1027410c}
+#trade-search-hub .dows-search-form input{font-size:17px;padding-inline:18px}
+#trade-search-hub .dows-search-submit{background:#14304d;color:#fff;padding:12px 28px}
+#trade-search-hub .dows-search-panel{position:relative;top:auto;left:auto;width:100%;max-width:100%;margin-top:8px;box-shadow:0 6px 18px #10274112}
+#trade-search-hub .dows-search-results{max-height:420px}
+.dows-tool-close{display:block;margin:0 auto 16px;padding:9px 18px;border:1px solid #c8d5e1;border-radius:6px;background:#fff;color:#14304d;font-weight:700;cursor:pointer}
+#services .service ul,#services .service a:not(.btn.primary){display:none}
+#services .service:target ul,#services .service:target a{display:revert}
+@media(max-width:760px){#trade-search-hub{padding:30px 0}#trade-search-hub .wrap{width:calc(100% - 32px)}#trade-search-hub .dows-search-form input{font-size:16px;padding-inline:12px}#trade-search-hub .dows-search-submit{padding:10px 16px}#trade-search-hub .dows-search-results{max-height:45vh}}
+</style>
+<script id="dows-search-first-layout">
+(()=>{
+ const by=id=>document.getElementById(id),main=by('top'),search=by('site-search'),nav=by('mobile-nav');
+ if(!main||!search||!nav)return;
+ const hub=document.createElement('section');hub.id='trade-search-hub';hub.setAttribute('aria-labelledby','trade-search-title');
+ hub.innerHTML='<div class="wrap"><h2 id="trade-search-title">글로벌 무역정보 통합검색</h2><p>국가·품목·지원사업·박람회·무역용어·실무자료를 검색하세요.</p></div>';
+ const anchor=main.querySelector('.trade-action-band')||main.querySelector('.hero');anchor.after(hub);hub.firstElementChild.append(search);
+ const field=by('dows-search-input'),form=search.querySelector('form'),panel=by('dows-search-panel'),list=by('dows-search-results'),status=by('dows-search-status'),submit=form.querySelector('button');
+ field.placeholder='예: 일본, HS Code, 박람회, 수출바우처, FOB';
+ const navLink=document.createElement('a');navLink.href='#trade-search-hub';navLink.textContent='무역정보 검색';nav.prepend(navLink);
+ for(const a of nav.querySelectorAll('a[href="#trade-news"],a[href="#exchange-rate"]'))a.classList.add('dows-quiet-hidden');
+ const roots=['local-export-calendar','country-market','trade-support-tools','trade-news','exchange-rate','packages','process','dows-trade-promo'].map(by).filter(Boolean);
+ const parts=['local-policy-funds','lg-agency-guide','sme-export-items','expo-calendar','hs-fta','export-diagnosis','export-support','trade-library'].map(by).filter(Boolean);
+ let hidden=new Set();const hide=e=>{if(e){e.classList.add('dows-quiet-hidden');hidden.add(e)}};
+ function targetFor(hash){try{return by(decodeURIComponent(hash.replace(/^#/,'')))}catch{return null}}
+ function present(target){hidden.forEach(e=>e.classList.remove('dows-quiet-hidden'));hidden.clear();
+  const root=roots.find(r=>target&&(r===target||r.contains(target)));
+  roots.forEach(r=>{if(r!==root)hide(r)});
+  if(!root)return;
+  const part=parts.find(p=>p===target||p.contains(target));
+  if(part&&part!==root){let node=part;while(node&&node!==root){const parent=node.parentElement;if(!parent)break;[...parent.children].forEach(s=>{if(s!==node&&!s.classList.contains('dows-tool-close'))hide(s)});node=parent;}}
+  else parts.forEach(p=>{if(root.contains(p))hide(p)});
+ }
+ function go(target){present(target);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'smooth'}))}
+ for(const root of roots){const b=document.createElement('button');b.className='dows-tool-close';b.type='button';b.textContent='정보 닫기 · 통합검색으로';b.addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search+'#trade-search-hub');present(null);field.value='';panel.hidden=true;submit.setAttribute('aria-expanded','false');hub.scrollIntoView({block:'start',behavior:'smooth'});});root.prepend(b)}
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const target=targetFor(a.hash);if(target)present(target);if(search.contains(a)){panel.hidden=true;submit.setAttribute('aria-expanded','false')}},true);
+ window.addEventListener('hashchange',()=>go(targetFor(location.hash)));
+ const extra=[['중소기업 수출 검토 아이템','#sme-export-items','수출유망품목 추천품목 수출품목 유망품목 중소기업 수출 아이템'],['2027 박람회 및 바이어 상담회','#expo-calendar','박람회 전시회 바이어 상담회 일정 달력 2027'],['대표 무역 컨설턴트','trade-consultant.html','이기영 전문가 대표 컨설턴트'],['무역컨설팅 홍보 영상','#dows-trade-promo','홍보 영상 동영상']];
+ const norm=s=>String(s).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
+ function add(title,url,desc){if([...list.querySelectorAll('a')].some(a=>a.getAttribute('href')===url))return;const li=document.createElement('li'),a=document.createElement('a'),strong=document.createElement('strong'),small=document.createElement('small');a.href=url;strong.textContent=title;small.textContent=desc;a.append(strong,small);li.append(a);list.append(li)}
+ function enhance(){const q=norm(field.value);if(!q){panel.hidden=true;submit.setAttribute('aria-expanded','false');return}extra.forEach(([t,u,k])=>{if(norm(t+k).includes(q))add(t,u,'관련 정보 도구 열기')});const option=[...by('cm-country')?.options||[]].find(o=>norm(o.textContent).includes(q)&&q.length>=2);if(option)add(option.textContent+' 해외시장정보','#country-market','국가별 시장 정보 조회');if(!list.children.length)add('HS Code 품목 검색','#hs-catalog','상품명 또는 코드로 품목 분류 검색');status.textContent='검색 결과 '+list.children.length+'개 · 이용할 기능을 선택하세요.';}
+ field.addEventListener('input',enhance);field.addEventListener('focus',enhance);field.addEventListener('click',enhance);field.addEventListener('compositionend',enhance);
+ form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();if(!field.value.trim()){panel.hidden=true;field.focus();return;}field.dispatchEvent(new Event('input',{bubbles:true}));},true);
+ list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const q=norm(field.value);if(a.getAttribute('href')==='#country-market'){const select=by('cm-country'),option=[...select.options].find(o=>norm(o.textContent).includes(q)&&q.length>=2);if(option){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}}});
+ present(targetFor(location.hash));if(location.hash)requestAnimationFrame(()=>targetFor(location.hash)?.scrollIntoView({block:'start'}));
+})();
+</script>
 </body></html>
