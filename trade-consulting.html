@@ -148,7 +148,7 @@ html{scroll-padding-top:155px}
 #expo-calendar .expo-panel{background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:clamp(14px,2.4vw,28px);box-shadow:0 6px 22px #14304d0c}
 #expo-calendar h3{font-size:clamp(22px,2.6vw,30px);color:#14304d;margin:0 0 6px}
 #expo-calendar .expo-intro{color:#53677a;margin:0 0 18px;font-size:16px}
-#expo-calendar .expo-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#expo-calendar .expo-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}#expo-calendar .expo-search-actions{grid-column:1/-1;display:flex;justify-content:flex-end}#expo-calendar #expo-search{min-height:44px;min-width:130px;background:#14304d;color:#fff;border:1px solid #14304d;border-radius:6px;padding:10px 24px;font-size:16px;font-weight:700;cursor:pointer}#expo-calendar #expo-search:hover{background:#284f70}#expo-calendar #expo-search:focus-visible{outline:3px solid #7399ba;outline-offset:3px}@media(max-width:520px){#expo-calendar #expo-search{width:100%}}
 #expo-calendar label{display:grid;gap:5px;color:#14304d;font-weight:700;font-size:15px;min-width:0}
 #expo-calendar select{border:1px solid #cbd9e5;border-radius:6px;padding:10px;background:#fff;color:#14304d;font:inherit;min-width:0;width:100%}
 #expo-calendar .expo-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -581,6 +581,7 @@ html{scroll-padding-top:155px}
    <label>월 선택<select id="expo-month"><option value="1">2027년 1월</option><option value="2">2027년 2월</option><option value="3">2027년 3월</option><option value="4">2027년 4월</option><option value="5">2027년 5월</option><option value="6">2027년 6월</option><option value="7">2027년 7월</option><option value="8">2027년 8월</option><option value="9">2027년 9월</option><option value="10">2027년 10월</option><option value="11">2027년 11월</option><option value="12">2027년 12월</option></select></label>
    <label>지역 선택<select id="expo-region"><option value="">전체 지역</option><optgroup label="국내"><option>부산</option><option>서울</option><option>경기</option><option>대구</option><option>인천</option><option>광주</option></optgroup><optgroup label="해외"><option>아시아</option><option>북미</option><option>유럽</option><option>중동</option></optgroup></select></label>
    <label>산업 분야<select id="expo-industry"><option value="">전체 산업</option><option>기계·산업기술</option><option>전기·전자·IT</option><option>식품·농수산</option><option>소비재·화장품</option><option>포장·소재</option><option>의료·바이오</option><option>종합·무역</option><option>건설·건축</option><option>환경·에너지</option><option>교육·콘텐츠</option><option>스포츠·레저</option></select></label>
+   <div class="expo-search-actions"><button type="button" id="expo-search" aria-controls="expo-grid expo-list">검색</button></div>
   </div>
   <div class="expo-layout">
    <div>
@@ -589,7 +590,7 @@ html{scroll-padding-top:155px}
     <p class="expo-legend"><span class="expo-dot"></span> 박람회·바이어 상담회 개최일 · 날짜를 선택하면 해당 일정을 확인할 수 있습니다.</p>
    </div>
    <div>
-    <div class="expo-list-head"><h4 id="expo-list-title" role="status" aria-live="polite">1월 일정</h4><button id="expo-reset" type="button" class="expo-reset" hidden>월 전체 보기</button></div>
+    <div class="expo-list-head"><h4 id="expo-list-title" role="status" aria-live="polite" tabindex="-1">1월 일정</h4><button id="expo-reset" type="button" class="expo-reset" hidden>월 전체 보기</button></div>
     <div class="expo-list" id="expo-list"></div>
    </div>
   </div>
@@ -1196,6 +1197,7 @@ function render(){
 }
 function syncRegions(){const keep=region.value;for(const g of region.querySelectorAll('optgroup')){g.hidden=!!scope.value&&g.label!==scope.value;g.disabled=g.hidden;}const allowed=[...region.options].some(o=>o.value===keep&&!o.closest('optgroup')?.disabled);if(!allowed)region.value='';}
 function change(){selected='';render();}
+$('expo-search').addEventListener('click',()=>{syncRegions();change();const heading=$('expo-list-title');heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest',behavior:'auto'});});
 scope.addEventListener('change',()=>{syncRegions();change();});
 [month,region,industry,type].forEach(e=>e.addEventListener('change',change));
 $('expo-prev').addEventListener('click',()=>{month.value=Number(month.value)-1;change();});
