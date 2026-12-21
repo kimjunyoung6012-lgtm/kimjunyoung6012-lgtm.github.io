@@ -2544,7 +2544,7 @@ render();
  const field=by('dows-search-input'),form=search.querySelector('form'),panel=by('dows-search-panel'),list=by('dows-search-results'),status=by('dows-search-status'),submit=form.querySelector('button');
  field.placeholder='예: 일본, HS Code, 박람회, 수출바우처, FOB';
  for(const a of nav.querySelectorAll('a[href="#trade-news"],a[href="#exchange-rate"]'))a.classList.add('dows-quiet-hidden');
- const roots=['local-export-calendar','country-market','trade-support-tools','trade-news','exchange-rate','packages','process','dows-trade-promo'].map(by).filter(Boolean);
+ const roots=['local-export-calendar','country-market','trade-support-tools','trade-news','exchange-rate','packages','process'].map(by).filter(Boolean);
  const parts=['local-policy-funds','lg-agency-guide','sme-export-items','expo-calendar','hs-fta','export-diagnosis','export-support','trade-library'].map(by).filter(Boolean);
  let hidden=new Set();const hide=e=>{if(e){e.classList.add('dows-quiet-hidden');hidden.add(e)}};
  function targetFor(hash){try{return by(decodeURIComponent(hash.replace(/^#/,'')))}catch{return null}}
